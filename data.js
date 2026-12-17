@@ -8,7 +8,7 @@ window.SITE = {
   preview: true,
 
   // Адрес сайта с https://, например 'https://avtosfera01.ru'. Нужен для картинки в мессенджерах.
-  site: '',
+  site: 'https://aver-ceo.github.io/avtosfera',
 
   name: 'АвтоСфера',
   type: 'СТО',
