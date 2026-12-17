@@ -117,14 +117,13 @@
       if (d.hours) items.push(esc(d.hours));
       if (d.owner) items.push(esc(d.owner));
       if (d.inn) items.push('ИНН ' + esc(d.inn));
-      if (d.ogrnip) items.push('ОГРНИП ' + esc(d.ogrnip));
       if (d.email) items.push('<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>');
       return items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     },
 
     // Для страницы политики
     operator: function (d) {
-      var o = [d.owner, d.inn && 'ИНН ' + d.inn, d.ogrnip && 'ОГРНИП ' + d.ogrnip].filter(Boolean).join(', ');
+      var o = [d.owner, d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
       return esc(d.type + ' «' + d.name + '»' + (o ? ', ' + o : '') + '. Адрес: ' + fullAddress(d) + '.').replace(/, (\d)/g, ',&nbsp;$1') +
         ' Телефон: <a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>.' +
         (d.email ? ' Почта: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>.' : '');
