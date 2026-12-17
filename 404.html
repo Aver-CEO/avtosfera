@@ -4,34 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Страница не найдена - АвтоСфера</title>
-<meta name="robots" content="noindex" data-always>
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#141210">
 <meta name="format-detection" content="telephone=no">
 <script>
-// Страница открывается по любому адресу, поэтому указываем, где корень сайта.
+// Страница открывается по любому адресу, поэтому сначала выясняем, где корень сайта.
 (function (l) {
-  var root = l.protocol === 'file:' ? './' : /\.github\.io$/.test(l.hostname) ? '/' + l.pathname.split('/')[1] + '/' : '/';
-  document.write('<base href="' + root.replace(/["<>]/g, '') + '">');
+  var root = l.protocol === 'file:' ? './' : /\.github\.io$/.test(l.hostname) ? '/' + encodeURI(l.pathname.split('/')[1]) + '/' : '/';
+  document.write('<base href="' + root + '"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">');
 })(location);
 </script>
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<noscript><link rel="stylesheet" href="/css/style.css"></noscript>
 </head>
 <body class="doc">
 <header class="header"><div class="wrap header__row">
-  <a class="header__logo" href="index.html"><img src="img/logo.svg" alt="АвтоСфера, на главную" width="248" height="56"></a>
+  <a class="header__logo" href="index.html">
+    <script>document.write('<img src="img/logo.svg" alt="АвтоСфера, на главную" width="248" height="56">');</script>
+    <noscript>АвтоСфера</noscript>
+  </a>
 </div></header>
 <main>
 <h1>Такой страницы нет</h1>
 <p class="doc__date">Возможно, в адресе ошибка. Телефон и адрес сервиса есть на главной.</p>
 <div class="place__buttons">
   <a class="btn btn--main" href="index.html">На главную</a>
-  <a class="btn btn--line" style="color:#F1DFCB" href="tel:+79183440423" data-bind="phone"><!--b:phone-->8 918 344-04-23<!--/b--></a>
+  <a class="btn btn--line" href="tel:+79183440423"><!--b:phone-->8&nbsp;918&nbsp;344-04-23<!--/b--></a>
 </div>
 </main>
-<script src="data.js" defer></script>
-<script src="js/render.js" defer></script>
-<script src="js/message.js" defer></script>
-<script src="js/main.js" defer></script>
 </body>
 </html>

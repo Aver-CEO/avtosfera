@@ -159,7 +159,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       root.classList.toggle('in-polomka', es[es.length - 1].isIntersecting);
-    }, { rootMargin: '0px 0px -84px 0px' }).observe(section);
+    }, { rootMargin: '-2px 0px -84px 0px' }).observe(section);
   }
 
   update();

@@ -10,7 +10,9 @@
   };
 
   // Короткие слова не остаются в конце строки
-  var typo = function (s) { return esc(s).replace(/(^|\s)([А-Яа-яЁё]{1,2}) /g, '$1$2&nbsp;'); };
+  var typo = function (s) { return esc(s).replace(/(^|\s)([А-Яа-яЁё]{1,2}) /g, '$1$2&nbsp;').replace(/, (\d)/g, ',&nbsp;$1'); };
+
+  var phone = function (d) { return esc(d.phone.text).replace(/ /g, '&nbsp;'); };
 
   function fullAddress(d) {
     var a = d.address;
@@ -24,8 +26,9 @@
       : 'https://yandex.ru/maps/?text=' + encodeURIComponent(fullAddress(d));
   }
   function mapUrl(d) {
-    return 'https://yandex.ru/map-widget/v1/?mode=search&text=' + encodeURIComponent(fullAddress(d)) +
-      (hasPoint(d) ? '&ll=' + d.point.lon + '%2C' + d.point.lat + '&z=16' : '');
+    var p = hasPoint(d) && d.point.lon + '%2C' + d.point.lat;
+    return 'https://yandex.ru/map-widget/v1/?' +
+      (p ? 'll=' + p + '&z=16&pt=' + p + '%2Cpm2rdm' : 'mode=search&text=' + encodeURIComponent(fullAddress(d)));
   }
 
   function photos(d) {
@@ -58,11 +61,11 @@
   }
 
   var parts = {
-    phone: function (d) { return esc(d.phone.text); },
+    phone: function (d) { return phone(d); },
     lead: function (d) { return typo(d.lead); },
     short: function (d) { return esc(d.address.short); },
     place: function (d) { return esc(d.address.place); },
-    address: function (d) { return esc(fullAddress(d)); },
+    address: function (d) { return typo(fullAddress(d)); },
 
     extras: function (d) {
       return [d.landmark, d.hours].filter(Boolean).map(function (t) {
@@ -103,7 +106,7 @@
 
     footer: function (d) {
       var items = [esc(d.name + ', ' + d.type), esc(d.address.village.replace(/^./, function (c) { return c.toUpperCase(); }) + ', ' + d.address.short),
-        '<a href="tel:' + esc(d.phone.tel) + '">' + esc(d.phone.text) + '</a>'];
+        '<a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>'];
       if (d.hours) items.push(esc(d.hours));
       if (d.owner) items.push(esc(d.owner));
       if (d.inn) items.push('ИНН ' + esc(d.inn));
@@ -115,8 +118,8 @@
     // Для страницы политики
     operator: function (d) {
       var o = [d.owner, d.inn && 'ИНН ' + d.inn, d.ogrnip && 'ОГРНИП ' + d.ogrnip].filter(Boolean).join(', ');
-      return esc(d.type + ' «' + d.name + '»' + (o ? ', ' + o : '') + '. Адрес: ' + fullAddress(d) + '.') +
-        ' Телефон: <a href="tel:' + esc(d.phone.tel) + '">' + esc(d.phone.text) + '</a>.' +
+      return esc(d.type + ' «' + d.name + '»' + (o ? ', ' + o : '') + '. Адрес: ' + fullAddress(d) + '.').replace(/, (\d)/g, ',&nbsp;$1') +
+        ' Телефон: <a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>.' +
         (d.email ? ' Почта: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>.' : '');
     },
     draft: function (d) {
