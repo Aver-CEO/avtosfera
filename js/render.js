@@ -14,9 +14,16 @@
 
   var phone = function (d) { return esc(d.phone.text).replace(/ /g, '&nbsp;'); };
 
+  // Подставляет адрес и телефон в тексты из data.js
+  function fill(d, s) {
+    return String(s || '').replace(/\{short\}/g, function () { return d.address.short; })
+      .replace(/\{phone\}/g, function () { return d.phone.text; });
+  }
+  function street(d) { return [d.address.streetType, d.address.short].filter(Boolean).join(' '); }
+
   function fullAddress(d) {
     var a = d.address;
-    return [a.region, a.district, a.village, a.street].filter(Boolean).join(', ');
+    return [a.region, a.district, a.village, street(d)].filter(Boolean).join(', ');
   }
   function hasPoint(d) { return !!(d.point && d.point.lat && d.point.lon); }
 
@@ -47,7 +54,7 @@
         addressCountry: 'RU',
         addressRegion: a.region,
         addressLocality: a.village,
-        streetAddress: a.street
+        streetAddress: street(d)
       }
     };
     if (hasPoint(d)) o.geo = { '@type': 'GeoCoordinates', latitude: +d.point.lat, longitude: +d.point.lon };
@@ -62,7 +69,7 @@
 
   var parts = {
     phone: function (d) { return phone(d); },
-    lead: function (d) { return typo(d.lead); },
+    lead: function (d) { return typo(fill(d, d.lead)); },
     short: function (d) { return esc(d.address.short); },
     place: function (d) { return esc(d.address.place); },
     address: function (d) { return typo(fullAddress(d)); },
@@ -127,5 +134,5 @@
     }
   };
 
-  root.RENDER = { parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc };
+  root.RENDER = { parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc, fill: fill };
 })(typeof window !== 'undefined' ? window : globalThis);
