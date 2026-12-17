@@ -24,14 +24,6 @@
   var ld = $('#ld');
   if (ld) ld.textContent = R.jsonLd(d);
 
-  /* ---- фара: свет появляется один раз, когда картинка готова ---- */
-  var car = $('.hero__car img');
-  if (car) {
-    var light = function () { requestAnimationFrame(function () { root.classList.add('lit'); }); };
-    if (car.complete) light();
-    else { car.addEventListener('load', light); car.addEventListener('error', light); }
-  }
-
   /* ---- меню на телефоне ---- */
   var menu = $('.menu');
   if (menu) {
@@ -64,7 +56,7 @@
   var boxes = $$('[data-issue]', section);
   var otherBox = $('#other'), otherWrap = $('#other-wrap'), otherText = $('#other-text');
   var carText = $('#car');
-  var out = $('#message'), error = $('#error'), panel = $('.panel');
+  var out = $('#message'), error = $('#error');
   var rows = $('[data-checks]');
   rows.style.setProperty('--rows', Math.ceil(d.issues.length / 2));
   var sms = $('#sms'), copy = $('#copy'), copied = $('#copied');
@@ -73,11 +65,7 @@
   var EMPTY = out.textContent;
   var text = '';
 
-  var placeholder = function () {
-    carText.placeholder = phoneLayout.matches ? 'Марка и год' : 'Например, Лада Гранта, 2016';
-  };
-  placeholder();
-  if (phoneLayout.addEventListener) phoneLayout.addEventListener('change', placeholder);
+  carText.placeholder = 'Например, Лада Гранта, 2016';
 
   function setError(msg) { error.textContent = msg; error.hidden = !msg; }
 
@@ -90,7 +78,7 @@
     out.classList.toggle('is-empty', !text);
     section.classList.toggle('has-text', !!text);
     sms.href = M.smsUrl(d.phone.tel, text, isApple);
-    if (text) setError('');
+    if (text || otherBox.checked) setError('');
     copy.textContent = 'Скопировать текст';
     copied.textContent = '';
   }
@@ -99,26 +87,16 @@
     if (text) return true;
     var field;
     if (otherBox.checked) { setError('Напишите в поле «Другое», что случилось.'); field = otherText; }
-    else { setError('Отметьте хотя бы одну поломку.'); field = boxes[0]; }
+    else { setError('Выберите симптом или заполните «Другое».'); field = boxes[0]; }
     field.focus({ preventScroll: true });
     (otherBox.checked ? otherWrap : error).scrollIntoView({ block: 'center' });
     return false;
-  }
-
-  // Нижняя панель с сообщением не должна накрывать строку, которую только что отметили.
-  function keepVisible(row) {
-    if (!phoneLayout.matches || !text) return;
-    requestAnimationFrame(function () {
-      var over = row.getBoundingClientRect().bottom - panel.getBoundingClientRect().top;
-      if (over > 0 && getComputedStyle(panel).position === 'sticky') window.scrollBy(0, over);
-    });
   }
 
   section.addEventListener('change', function (e) {
     if (e.target.type !== 'checkbox') return;
     update();
     if (e.target === otherBox && otherBox.checked) otherText.focus();
-    else if (e.target.checked) keepVisible(e.target.closest('label'));
   });
   [otherText, carText].forEach(function (f) {
     f.addEventListener('input', update);
@@ -144,8 +122,8 @@
     if (ok) { copy.textContent = 'Текст скопирован'; copied.textContent = 'Текст скопирован'; return; }
     var r = document.createRange(); r.selectNodeContents(out);
     var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    copy.textContent = 'Нажмите Ctrl+C';
-    copied.textContent = 'Текст выделен, нажмите Ctrl+C';
+    copy.textContent = 'Скопируйте выделенный текст';
+    copied.textContent = 'Скопируйте выделенный текст';
   }
   copy.addEventListener('click', function () {
     if (!ask()) return;

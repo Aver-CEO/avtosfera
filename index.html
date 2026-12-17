@@ -20,12 +20,13 @@
 <link rel="canonical" href="https://aver-ceo.github.io/avtosfera/">
 <meta property="og:url" content="https://aver-ceo.github.io/avtosfera/">
 <meta property="og:image" content="https://aver-ceo.github.io/avtosfera/img/og.jpg">
-<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"AutoRepair","name":"АвтоСфера","telephone":"+79183440423","address":{"@type":"PostalAddress","addressCountry":"RU","addressRegion":"Республика Адыгея","addressLocality":"село Красногвардейское","streetAddress":"улица Первомайская, 2"},"geo":{"@type":"GeoCoordinates","latitude":45.150241,"longitude":39.613449},"url":"https://aver-ceo.github.io/avtosfera/","image":"https://aver-ceo.github.io/avtosfera/img/og.jpg","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена масла"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Шиномонтаж и балансировка"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Сход-развал"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ходовая"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт двигателя"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт и обслуживание"}}]}</script>
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"AutoRepair","name":"АвтоСфера","telephone":"+79183440423","address":{"@type":"PostalAddress","addressCountry":"RU","addressRegion":"Республика Адыгея","addressLocality":"село Красногвардейское","streetAddress":"улица Первомайская, 2"},"geo":{"@type":"GeoCoordinates","latitude":45.150241,"longitude":39.613449},"url":"https://aver-ceo.github.io/avtosfera/","image":"https://aver-ceo.github.io/avtosfera/img/og.jpg","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена масла"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Шиномонтаж и балансировка"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Сход-развал"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт ходовой"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт двигателя"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт и обслуживание"}}]}</script>
 <!--/head-->
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="img/car.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/exo-2-cyrillic.woff2" as="font" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" crossorigin>
 <script>
 (function (r, n) {
   r.classList.add('js');
@@ -33,7 +34,6 @@
   if (/Android|iPhone|iPad|iPod/i.test(n.userAgent) || (/Macintosh/.test(n.userAgent) && n.maxTouchPoints > 1) ||
       matchMedia('(hover: none) and (pointer: coarse)').matches) r.classList.add('sms');
   else r.classList.add('copy');
-  setTimeout(function () { r.classList.add('lit'); }, 3000);
 })(document.documentElement, navigator);
 </script>
 <link rel="stylesheet" href="css/style.css">
@@ -65,12 +65,15 @@
 <main id="main">
 
 <section class="hero">
-  <div class="hero__stage"><div class="hero__car"><img src="img/car.webp" alt="" width="976" height="958" fetchpriority="high"><span class="hero__dark"></span></div></div>
+  <figure class="hero__stage">
+    <img src="img/workshop.webp" srcset="img/workshop-small.webp 760w, img/workshop.webp 1440w" sizes="(max-width:899px) 100vw, 62vw" width="1440" height="810" alt="Механик работает с колесом автомобиля на подъёмнике" fetchpriority="high">
+    <figcaption>Фото для иллюстрации</figcaption>
+  </figure>
   <div class="wrap hero__text">
-    <h1>Ремонт <br>машин <br>от&nbsp;масла <br>до&nbsp;двигателя</h1>
-    <p class="hero__lead" data-bind="lead"><!--b:lead-->СТО в&nbsp;селе Красногвардейское, Первомайская,&nbsp;2. Позвоните, и&nbsp;мы скажем, когда пригонять.<!--/b--></p>
+    <h1>Ремонт машин<br><span>от масла<br>до двигателя</span></h1>
+    <p class="hero__lead" data-bind="lead"><!--b:lead-->Село Красногвардейское, Первомайская,&nbsp;2. Меняем масло, ремонтируем ходовую и&nbsp;двигатель. Позвоните перед выездом.<!--/b--></p>
     <div class="hero__buttons">
-      <a class="btn btn--main" href="tel:+79183440423" data-bind="phone"><!--b:phone-->8&nbsp;918&nbsp;344-04-23<!--/b--></a>
+      <a class="btn btn--main" href="tel:+79183440423">Позвонить</a>
       <a class="btn btn--line" href="#polomka">Описать поломку</a>
     </div>
   </div>
@@ -80,7 +83,7 @@
   <div class="wrap polomka__row">
     <div class="polomka__list">
       <h2 id="polomka-title">Что с машиной?</h2>
-      <p class="polomka__note needs-js">Отметьте, что заметили. Соберём готовое сообщение мастеру, вам останется его отправить.</p>
+      <p class="polomka__note needs-js">Отметьте один или несколько симптомов. Если нужного нет, выберите «Другое» и опишите проблему.</p>
       <p class="polomka__note no-js">Позвоните или отправьте СМС на <a href="tel:+79183440423" data-bind="phone"><!--b:phone-->8&nbsp;918&nbsp;344-04-23<!--/b--></a>: напишите марку машины и что заметили.</p>
       <p class="error" id="error" role="alert" hidden></p>
       <div class="needs-js" role="group" aria-labelledby="polomka-title">
@@ -88,7 +91,7 @@
         <div class="other">
           <label class="check"><input type="checkbox" id="other" aria-controls="other-wrap"><span>Другое</span></label>
           <div class="other__field" id="other-wrap" hidden>
-            <label for="other-text">Что случилось, коротко</label>
+            <label for="other-text">Что вы заметили?</label>
             <input class="field field--sand" id="other-text" type="text" maxlength="120" autocomplete="off" enterkeyhint="done">
           </div>
         </div>
@@ -97,14 +100,14 @@
 
     <div class="panel needs-js">
       <h3 class="panel__title">Сообщение мастеру</h3>
-      <label class="panel__label" for="car">Марка и год</label>
+      <label class="panel__label" for="car">Марка, модель и год (необязательно)</label>
       <input class="field" id="car" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Марка и год">
-      <p class="message is-empty" id="message" aria-live="polite">Отметьте поломку, и здесь появится готовый текст.</p>
+      <p class="message is-empty" id="message" aria-live="polite">Здесь появится текст сообщения.</p>
       <div class="panel__sms">
-        <a class="btn btn--main" id="sms" href="sms:+79183440423">Отправить СМС</a>
+        <a class="btn btn--main" id="sms" href="sms:+79183440423">Открыть СМС</a>
         <a class="btn btn--line" href="tel:+79183440423">Позвонить</a>
       </div>
-      <p class="panel__note panel__note--sms">Уйдёт с вашего телефона. Сайт ничего не сохраняет.</p>
+      <p class="panel__note panel__note--sms">Проверьте текст и отправьте его в приложении сообщений.</p>
       <button class="btn btn--main panel__copy" id="copy" type="button">Скопировать текст</button>
       <p class="panel__note panel__note--copy">Отправьте его СМС на <span class="nowrap" data-bind="phone"><!--b:phone-->8&nbsp;918&nbsp;344-04-23<!--/b--></span> или прочитайте по телефону. Сайт ничего не сохраняет.</p>
       <p class="hidden-text" id="copied" role="status"></p>
@@ -114,12 +117,13 @@
 
 <section class="uslugi" id="uslugi" aria-labelledby="uslugi-title">
   <div class="wrap">
-    <h2 id="uslugi-title">Что делаем и&nbsp;надолго&nbsp;ли</h2>
-    <div class="groups" data-bind="services"><!--b:services--><div class="group"><h3 class="group__title">Обычно в&nbsp;тот же&nbsp;день</h3><p class="group__note">Позвоните перед выездом, чтобы не&nbsp;ждать.</p><ul class="group__list"><li class="service"><img class="service__icon" src="img/icons/maslo.svg" alt="" width="104" height="58"><div><h4 class="service__title">Замена масла</h4><p class="service__text">Меняем масло и&nbsp;фильтры</p></div></li><li class="service"><img class="service__icon" src="img/icons/shiny.svg" alt="" width="104" height="58"><div><h4 class="service__title">Шиномонтаж и&nbsp;балансировка</h4><p class="service__text">Сезонная смена, прокол, биение руля</p></div></li><li class="service"><img class="service__icon" src="img/icons/shod.svg" alt="" width="104" height="58"><div><h4 class="service__title">Сход-развал</h4><p class="service__text">Если тянет в&nbsp;сторону или ест резину</p></div></li></ul></div><div class="group"><h3 class="group__title">Машину оставляют</h3><p class="group__note">Срок зависит от&nbsp;поломки и&nbsp;запчастей. Назовём его после осмотра.</p><ul class="group__list"><li class="service"><img class="service__icon" src="img/icons/hodovaya.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ходовая</h4><p class="service__text">Диагностика и&nbsp;ремонт: стуки, люфты, амортизаторы</p></div></li><li class="service"><img class="service__icon" src="img/icons/dvigatel.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт двигателя</h4><p class="service__text">Дым, расход масла, перегрев, потеря тяги</p></div></li><li class="service"><img class="service__icon" src="img/icons/remont.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт и&nbsp;обслуживание</h4><p class="service__text">Всё остальное. Расскажите по&nbsp;телефону, что случилось</p></div></li></ul></div><!--/b--></div>
+    <h2 id="uslugi-title">Услуги и сроки</h2>
+    <div class="groups" data-bind="services"><!--b:services--><div class="group"><h3 class="group__title">Масло и&nbsp;колёса</h3><p class="group__note">Уточните по&nbsp;телефону, можно ли&nbsp;приехать сегодня.</p><ul class="group__list"><li class="service"><img class="service__icon" src="img/icons/maslo.svg" alt="" width="104" height="58"><div><h4 class="service__title">Замена масла</h4><p class="service__text">Меняем масло и&nbsp;фильтры</p></div></li><li class="service"><img class="service__icon" src="img/icons/shiny.svg" alt="" width="104" height="58"><div><h4 class="service__title">Шиномонтаж и&nbsp;балансировка</h4><p class="service__text">Сезонная смена шин, ремонт проколов, устранение биения</p></div></li><li class="service"><img class="service__icon" src="img/icons/shod.svg" alt="" width="104" height="58"><div><h4 class="service__title">Сход-развал</h4><p class="service__text">Если машину тянет в&nbsp;сторону или шины изнашиваются неравномерно</p></div></li></ul></div><div class="group"><h3 class="group__title">Диагностика и&nbsp;ремонт</h3><p class="group__note">Может понадобиться оставить машину в&nbsp;сервисе.</p><ul class="group__list"><li class="service"><img class="service__icon" src="img/icons/hodovaya.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт ходовой</h4><p class="service__text">Диагностика и&nbsp;ремонт: стуки, люфты, амортизаторы</p></div></li><li class="service"><img class="service__icon" src="img/icons/dvigatel.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт двигателя</h4><p class="service__text">Дым, расход масла, перегрев, потеря тяги</p></div></li><li class="service"><img class="service__icon" src="img/icons/remont.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт и&nbsp;обслуживание</h4><p class="service__text">Опишите проблему, чтобы уточнить, берёмся ли&nbsp;за такую работу</p></div></li></ul></div><!--/b--></div>
+    <p class="price" data-bind="price"><!--b:price-->Стоимость зависит от&nbsp;автомобиля и&nbsp;объёма работ. Уточните её&nbsp;по телефону.<!--/b--></p>
   </div>
 </section>
 
-<section class="photos" aria-label="Фото" data-bind="photos"><!--b:photos--><div class="photos__row photos__row--3"><img src="img/primer-1.webp" alt="Мастер осматривает машину снизу, на подъёмнике" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 50%"><img src="img/primer-2.webp" alt="Руки в перчатках ставят колесо" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 50%"><img src="img/primer-3.webp" alt="Мастер работает под капотом" width="900" height="600" loading="lazy" decoding="async" style="object-position:70% 50%"></div><p class="photos__note">Пример, заменим на фото сервиса</p><!--/b--></section>
+<section class="photos" aria-label="Фото" data-bind="photos"><!--b:photos--><div class="photos__row photos__row--3"><img src="img/engine.webp" alt="Механик осматривает двигатель с фонарём" width="900" height="600" loading="lazy" decoding="async" style="object-position:48% 50%"><img src="img/lift.webp" alt="Осмотр автомобиля снизу на подъёмнике" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 50%"><img src="img/garage.webp" alt="Мастер в ремонтном боксе у поднятой машины" width="900" height="600" loading="lazy" decoding="async" style="object-position:48% 50%"></div><p class="photos__note">Иллюстрации работ. На снимках другие мастерские.</p><!--/b--></section>
 
 <section class="kontakty" id="kontakty" aria-labelledby="kontakty-title">
   <div class="place">
@@ -153,13 +157,14 @@
 <footer class="footer">
   <div class="wrap footer__row">
     <ul class="footer__list" data-bind="footer"><!--b:footer--><li>АвтоСфера, СТО</li><li>Село Красногвардейское, Первомайская, 2</li><li><a href="tel:+79183440423">8&nbsp;918&nbsp;344-04-23</a></li><!--/b--></ul>
+    <a class="footer__policy" href="consent.html">Согласие на обработку данных</a>
     <a class="footer__policy" href="privacy.html">Политика конфиденциальности</a>
   </div>
 </footer>
 
 <div class="bar">
   <a class="btn btn--main" href="tel:+79183440423">Позвонить</a>
-  <a class="btn btn--line" href="#polomka">Описать</a>
+  <a class="btn btn--line" href="#polomka">Описать поломку</a>
 </div>
 
 <script src="data.js" defer></script>

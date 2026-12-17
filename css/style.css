@@ -18,8 +18,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.5 var(--bod
 h1,h2,h3,h4,p,ul{margin:0;padding:0}
 ul{list-style:none}
 img,svg{display:block}
-h1,h2,h3,h4{font-family:var(--head);font-style:italic;font-weight:800;line-height:1.1}
-h1,h2,h3{letter-spacing:-.01em}
+h2,h3,h4{font:700 1em/1.15 var(--body)}
+h1{font-family:var(--head);font-style:italic;font-weight:800;line-height:1.1}
+h1,h2,h3{letter-spacing:-.035em}
 h1{font-size:min(44px,12.6vw);line-height:1.046}
 h2{font-size:min(31px,9.4vw);line-height:1.1}
 a{color:inherit}
@@ -55,24 +56,50 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 .menu__list a:last-child{border:0}
 .menu__phone{color:var(--copper);font-weight:700}
 
-/* Первый экран */
-/* Тексту места столько, сколько нужно, машине достаётся остаток экрана над ним.
-   --top: отступ машины сверху, --show: какая её часть видна над заголовком. */
-.hero{--top:56px;--show:.8578;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;padding-bottom:calc(81px + 14px + max(0px,env(safe-area-inset-bottom) - 14px))}
-.hero__stage{position:relative;flex:1 1 0;min-height:150px;max-height:calc(var(--top) + min(120vw,620px) * .9816 * var(--show))}
-.hero__car{position:absolute;top:var(--top);right:0;height:calc((100% - var(--top)) / var(--show));aspect-ratio:976/958;transform:translateX(9.83%);
-  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent 99%);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent 99%)}
-.hero__car img{width:100%;height:100%}
-.hero__dark{position:absolute;inset:0;background:var(--bg);opacity:0}
-.js .hero__dark{opacity:.88}
-.js.lit .hero__dark{opacity:0;transition:opacity .9s cubic-bezier(.3,0,.2,1)}
-.hero__text{position:relative;width:100%}
-.hero h1{font-size:clamp(34px,calc(4.4svh + 4px),min(40px,11.4vw))}
-.hero h1 br:nth-of-type(1){display:none}
-.hero__lead{margin-top:13px;color:var(--text-2);line-height:27px;max-width:34em}
-.hero__buttons{display:none}
 
+/* Первый экран */
+.header{background:var(--bg);border-bottom:1px solid var(--line)}
+.menu summary::after{content:"";width:20px;height:9px;margin-left:10px;border-block:2px solid var(--copper)}
+.hero{display:flex;flex-direction:column;padding:68px 0 calc(100px + env(safe-area-inset-bottom));min-height:100svh;position:relative}
+.hero__stage{position:relative;margin:0;flex:1 0 clamp(178px,39svh,70vw)}
+.hero__stage img,.hero__stage::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:23% center}
+.hero__stage::after{content:"";background:linear-gradient(transparent 65%,var(--bg))}
+.hero__stage figcaption{position:absolute;right:14px;bottom:20px;z-index:1;font-size:13px;color:var(--text);background:var(--bg);padding:3px 7px}
+.hero__text{width:100%;position:relative}
+.hero h1{font-size:min(10.6vw,60px);line-height:1.02;text-transform:uppercase}
+.hero h1 span{color:#DF925A}
+.hero__lead{text-wrap:pretty;margin-top:16px;color:var(--text-2);font-size:16px;max-width:32em}
+.hero__buttons{display:none}
+.price{margin-top:26px;color:var(--text-2)}
+.check:has(input:checked) span{font-weight:700}
+.sms .panel__copy{background:none;color:var(--text);text-decoration:underline;text-underline-offset:4px;margin-top:0;min-height:44px}
+@media(max-width:899px){
+ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .footer__policy{display:flex}
+ .panel .panel__title{display:block;font-size:21px;margin-bottom:12px}
+ .panel__sms .btn{font-size:16px}
+ .menu__list{max-height:calc(100svh - 150px);overflow:auto}
+}
+@media(max-height:700px) and (max-width:899px){
+ .hero{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .hero__stage{flex-basis:30svh}
+ .hero h1{font-size:min(9vw,38px)}
+ .hero__lead{margin-top:10px;line-height:1.4}
+}
+@media(min-width:900px){
+ .hero{min-height:clamp(560px,47vw,740px);justify-content:center;padding:134px 0 54px}
+ .hero__stage{position:absolute;inset:84px 0 0 38%}
+ .hero__stage::after{background:linear-gradient(90deg,var(--bg),rgba(20,18,16,.85) 9%,transparent 37%)}
+ .hero__stage figcaption{right:var(--pad)}
+ .hero h1{font-size:min(5vw,76px)}
+ .hero__lead{font-size:clamp(16px,1.32vw,20px);margin-top:22px;max-width:min(38vw,540px)}
+ .hero__buttons{display:flex;gap:14px;margin-top:30px}
+ .hero__buttons .btn{min-height:54px;padding-inline:min(2vw,32px)}
+ .hero__buttons .btn--main{min-width:min(16vw,232px)}
+ .photos .photos__row--3 img:nth-child(3n+1){grid-row:span 2}
+}
 /* Что с машиной */
+
 .polomka{background:var(--sand);color:var(--on-sand)}
 .polomka :focus-visible{outline-color:var(--picked)}
 .polomka__row{padding-top:29px}
@@ -83,20 +110,20 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 .check{position:relative;display:flex;align-items:center;gap:13px;min-height:50px;padding:6px 0;border-bottom:1px solid var(--line-sand);font:500 18px/1.25 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--on-sand-2);border-radius:4px;display:grid;place-items:center;cursor:pointer}
 .check input::before{content:"";width:10px;height:10px;background:transparent}
-.check input:checked{border-color:var(--picked)}
-.check input:checked::before{background:var(--picked)}
+.check input:checked{border-color:var(--picked);background:var(--picked)}
+.check input:checked::before{width:7px;height:12px;border:solid var(--sand);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .check:has(input:checked){color:var(--picked)}
 .other .check{border-bottom:0}
 .other__field{padding:2px 0 14px}
 .other__field label{display:block;margin-bottom:6px;font-size:16px;color:var(--on-sand-2)}
 .field{display:block;width:100%;height:50px;padding:0 15px;background:var(--bg);color:var(--text);border:1px solid #7A6350;border-radius:var(--r);font:400 17.5px/1.2 var(--body);-webkit-appearance:none;appearance:none}
-.field::placeholder{color:var(--text-3);opacity:1}
+.field::placeholder{color:var(--text-2);opacity:1}
 .field--sand{background:#F5E9DA;color:var(--on-sand);border-color:#8A6C53}
-.panel{background:var(--bg);color:var(--text);margin:22px calc(var(--pad) * -1) 0;padding:22px var(--pad) 26px}
+.panel{background:var(--bg);color:var(--text);margin:16px calc(var(--pad) * -1) 0;padding:22px var(--pad) 26px}
 .panel :focus-visible{outline-color:var(--copper)}
 .field:focus-visible{outline-offset:0}
 .panel__title{display:none}
-.panel__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.panel__label{display:block;margin-bottom:6px;font-size:15px;color:var(--text-2)}
 .message{margin-top:12px;padding:13px 16px;min-height:76px;background:var(--panel-2);border-radius:8px;font-size:17px;line-height:24px;overflow-wrap:anywhere}
 .message.is-empty{color:var(--text-3)}
 .panel .btn{margin-top:12px}
@@ -105,7 +132,7 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 .panel__sms .btn{padding-left:12px;padding-right:12px;flex:1 1 auto}
 .panel__sms .btn--main{flex-grow:2}
 .panel__note{margin-top:12px;font-size:15px;line-height:21px;color:var(--text-3)}
-.copy .panel__sms,.copy .panel__note--sms,.sms .panel__copy,.sms .panel__note--copy{display:none}
+.copy .panel__sms,.copy .panel__note--sms,.sms .panel__note--copy{display:none}
 
 /* Услуги */
 .uslugi{padding:29px 0 40px}
@@ -122,7 +149,7 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 /* Фото */
 .photos:empty{display:none}
 .photos__row{display:grid;gap:4px}
-.photos__row img{width:100%;height:100%;object-fit:cover;min-width:0}
+.photos__row img{min-height:0;width:100%;height:100%;object-fit:cover;min-width:0}
 .photos__row--3{grid-template-columns:1fr 1fr}
 .photos__row--3 img{aspect-ratio:1/1}
 .photos__row--3 img:nth-child(3n+1){grid-column:1/-1;aspect-ratio:3/2}
@@ -151,43 +178,17 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 .footer__list a,.footer__policy{text-decoration:none}
 
 /* Нижние кнопки на телефоне */
-.bar{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line)}
-.bar .btn{padding:8px 12px}
+.bar{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line)}
+.bar .btn{padding:8px 5px;font-size:15px}
 .in-polomka .bar,.typing .bar{visibility:hidden;transform:translateY(100%)}
 
 @media (max-width:899px){
   body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-  /* Что-то отмечено: сообщение и кнопка сразу под рукой, пока виден список */
-  .has-text .panel{position:sticky;bottom:0}
-  .typing .has-text .panel{position:static}
-  .has-text .check input{scroll-margin-bottom:340px}
-}
-@media (max-width:899px) and (min-height:761px){
-  .bar{padding-bottom:max(26px,env(safe-area-inset-bottom))}
-  .hero{padding-bottom:calc(116px + max(0px,env(safe-area-inset-bottom) - 26px))}
-}
-@media (max-width:899px) and (max-height:700px){
-  .hero{--top:38px;--show:.78}
-  .hero__lead{margin-top:10px;font-size:16px;line-height:24px}
-}
-/* На невысоких экранах подпись под кнопкой уходит за край и появляется в конце списка */
-@media (max-width:899px) and (max-height:760px){.has-text .panel{bottom:-56px}}
-@media (max-width:899px) and (max-height:520px){.has-text .panel{position:static}}
-/* Телефон боком */
-@media (max-width:899px) and (max-height:520px){
-  .hero{min-height:100svh}
-  .hero__stage{position:absolute;inset:0;max-height:none}
-  .hero__car{top:56px;width:min(52vw,110svh);height:auto;transform:none}
-  .hero__text{padding-top:74px}
-  .hero h1{font-size:clamp(34px,10svh,40px)}
-  .hero h1 br:first-of-type{display:none}
-  .hero__lead{max-width:44vw}
 }
 @media (min-width:600px) and (max-width:899px){
   :root{--pad:40px}
-  .hero__car{transform:none}
   .checks{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,4),auto);column-gap:32px}
-  .bar{grid-template-columns:300px 200px;justify-content:center}
+  .bar{grid-template-columns:200px 260px;justify-content:center}
 }
 
 @media (min-width:900px){
@@ -201,15 +202,6 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
   .nav{display:flex;gap:calc(32 * var(--u));margin-left:calc(56 * var(--u));font-size:16px;font-weight:500}
   .nav a,.header__phone{display:flex;align-items:center;min-height:44px}
   .header__phone{margin-left:auto;font-weight:650;font-size:calc(12px + 8 * var(--u))}
-
-  /* Высота первого экрана = высота машины. Следующий блок виден без прокрутки. */
-  .hero{--h:clamp(400px,min(39vw,74svh),680px);min-height:0;height:var(--h);padding:64px 0 0;flex-direction:row;align-items:center}
-  .hero h1{font-size:calc(14px + 44 * var(--u));line-height:1.08}
-  .hero h1 br:nth-of-type(1),.hero h1 br:nth-of-type(3){display:none}
-  .hero__stage{display:contents}
-  .hero__car{top:0;width:auto;height:calc(var(--h) * 1.02);transform:none;-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
-  .hero__lead{margin-top:18px;max-width:min(40vw,480px);font-size:18px;line-height:1.5}
-  .hero__buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
   .polomka__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:calc(88 * var(--u));align-items:start;padding-top:60px;padding-bottom:64px}
   .polomka__note{margin-top:10px;font-size:17px;max-width:32em}
@@ -237,8 +229,8 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
   .photos__row{height:clamp(240px,24vw,400px)}
   .photos__row--1{grid-template-columns:1fr}
   .photos__row--2{grid-template-columns:1.5fr 1fr}
-  .photos__row--3{grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:100%}
-  .photos__row--3 img,.photos__row--3 img:nth-child(3n+1){grid-column:auto;aspect-ratio:auto}
+  .photos__row--3{grid-template-columns:1.85fr 1fr;grid-auto-rows:calc(50% - 2px);height:min(40vw,620px)}
+  .photos__row--3 img,.photos__row--3 img:nth-child(3n+1){grid-column:auto;aspect-ratio:auto;min-height:0}
   .photos__note{padding-left:max(var(--pad),calc((100vw - 1440px) / 2 + var(--pad)))}
 
   .kontakty{display:grid;grid-template-columns:1fr 1fr;min-height:380px}
@@ -251,14 +243,12 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
   .map__stub>path,.map__stub>circle{transform:scale(.62)}
   .map__ask{left:24px;bottom:24px}
 
-  .footer__row{display:flex;align-items:center;gap:20px 36px}
+  .footer__row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
   .footer__list{display:flex;flex-wrap:wrap;align-items:center;gap:0 36px}
-  .footer__policy{margin-left:auto;flex:none}
+  .footer__list{width:100%}
 }
 @media (min-width:900px) and (max-width:1099px){
   .checks{display:block}
-  .hero h1{font-size:calc(4px + 48 * var(--u))}
-  .hero__lead{max-width:36vw;font-size:17px}
 }
 
 /* Текстовые страницы */
@@ -285,8 +275,7 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
   .bar{transition:transform .2s,visibility .2s}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .hero__dark{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media (forced-colors:active){.check input:checked::before{background:CanvasText}}
-@media print{.bar,.map,.hero__car,.polomka{display:none}}
+@media print{.bar,.map,.hero__stage,.polomka{display:none}}

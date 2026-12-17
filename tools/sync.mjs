@@ -29,7 +29,7 @@ const setMeta = (h, attr, text) => {
   return h.replace(re, (_, a) => a + R.esc(R.fill(d, text)) + '"');
 };
 
-for (const page of ['index.html', 'privacy.html', '404.html']) {
+for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
   let h = fs.readFileSync(at(page), 'utf8');
   h = h.replace(/<!--b:([\w-]+)-->[\s\S]*?<!--\/b-->/g, (_, key) => {
     if (!R.parts[key]) throw new Error(`${page}: нет куска ${key}`);
@@ -59,7 +59,7 @@ for (const page of ['index.html', 'privacy.html', '404.html']) {
 // Пока включён preview, страницы закрыты через noindex. Запрет в robots.txt помешал бы его увидеть.
 fs.writeFileSync(at('robots.txt'), 'User-agent: *\nAllow: /\n' + (site && !d.preview ? `\nSitemap: ${site}/sitemap.xml\n` : ''));
 if (site && !d.preview) {
-  fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${site}/</loc></url>\n<url><loc>${site}/privacy.html</loc></url>\n</urlset>\n`);
+  fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${site}/</loc></url>\n<url><loc>${site}/privacy.html</loc></url>\n<url><loc>${site}/consent.html</loc></url>\n</urlset>\n`);
 } else fs.rmSync(at('sitemap.xml'), { force: true });
 
 console.log('Готово.', d.preview ? 'Сайт закрыт от поиска (preview: true).' : 'Сайт открыт для поиска.', site ? '' : 'Адрес сайта не указан (site).');

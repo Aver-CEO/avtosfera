@@ -69,6 +69,7 @@
 
   var parts = {
     phone: function (d) { return phone(d); },
+    price: function (d) { return typo(d.priceNote); },
     lead: function (d) { return typo(fill(d, d.lead)); },
     short: function (d) { return esc(d.address.short); },
     place: function (d) { return esc(d.address.place); },
@@ -129,7 +130,7 @@
         (d.email ? ' Почта: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>.' : '');
     },
     draft: function (d) {
-      return d.preview ? '<p class="doc__draft">Черновик. До запуска сайта текст проверит юрист.</p>' : '';
+      return '<p class="doc__draft">Проект документа. Требуется проверка владельцем и юристом.</p>';
     }
   };
 
