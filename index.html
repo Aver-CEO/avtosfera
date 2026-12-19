@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>АвтоСфера - ремонт машин в селе Красногвардейское</title>
 <meta name="description" content="СТО «АвтоСфера»: замена масла, шиномонтаж и балансировка, сход-развал, ремонт ходовой и двигателя. Адыгея, село Красногвардейское, Первомайская, 2. Ежедневно, 09:00–18:00. Телефон +7 918 344-04-23.">
-<meta name="theme-color" content="#141210">
+<meta name="theme-color" content="#141414">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -121,37 +121,58 @@
 
 <section tabindex="-1" class="uslugi" id="uslugi" aria-labelledby="uslugi-title">
   <div class="wrap">
-    <h2 id="uslugi-title">Услуги и сроки</h2>
+    <h2 class="section-title" id="uslugi-title">Основные услуги</h2>
     <div class="groups" data-bind="services"><!--b:services--><div class="group"><h3 class="group__title">Масло и&nbsp;колёса</h3><p class="group__note">Уточните по&nbsp;телефону, можно ли&nbsp;приехать сегодня.</p><ul class="group__list"><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/maslo.svg" alt="" width="104" height="58"><div><h4 class="service__title">Замена масла</h4><p class="service__text">Меняем масло и&nbsp;фильтры</p></div></li><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/shiny.svg" alt="" width="104" height="58"><div><h4 class="service__title">Шиномонтаж и&nbsp;балансировка</h4><p class="service__text">Сезонная смена шин, ремонт проколов, устранение биения</p></div></li><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/shod.svg" alt="" width="104" height="58"><div><h4 class="service__title">Сход-развал</h4><p class="service__text">Если машину тянет в&nbsp;сторону или шины изнашиваются неравномерно</p></div></li></ul></div><div class="group"><h3 class="group__title">Диагностика и&nbsp;ремонт</h3><p class="group__note">Может понадобиться оставить машину в&nbsp;сервисе.</p><ul class="group__list"><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/hodovaya.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт ходовой</h4><p class="service__text">Диагностика и&nbsp;ремонт: стуки, люфты, амортизаторы</p></div></li><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/dvigatel.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт двигателя</h4><p class="service__text">Дым, расход масла, перегрев, потеря тяги</p></div></li><li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/remont.svg" alt="" width="104" height="58"><div><h4 class="service__title">Ремонт и&nbsp;обслуживание</h4><p class="service__text">Опишите проблему, чтобы уточнить, берёмся ли&nbsp;за такую работу</p></div></li></ul></div><!--/b--></div>
     <p class="price" data-bind="price"><!--b:price-->Стоимость зависит от&nbsp;автомобиля и&nbsp;объёма работ. Уточните её&nbsp;по телефону.<!--/b--></p>
   </div>
 </section>
 
-<section class="photos" aria-label="Фото" data-bind="photos"><!--b:photos--><div class="photos__row photos__row--3"><img src="img/engine.webp" alt="Механик осматривает двигатель с фонарём" width="900" height="600" loading="lazy" decoding="async" style="object-position:48% 50%"><img src="img/lift.webp" alt="Осмотр автомобиля снизу на подъёмнике" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 50%"><img src="img/garage.webp" alt="Мастер в ремонтном боксе у поднятой машины" width="900" height="600" loading="lazy" decoding="async" style="object-position:48% 50%"></div><p class="photos__note">Иллюстрации работ. На снимках другие мастерские.</p><!--/b--></section>
+<section class="workshop" aria-labelledby="workshop-title">
+  <div class="wrap workshop__row">
+    <div>
+      <h2 class="section-title" id="workshop-title">О мастерской</h2>
+      <p data-bind="workshop"><!--b:workshop-->В&nbsp;«АвтоСфере» в&nbsp;Красногвардейском меняют масло и&nbsp;фильтры, обслуживают колёса, проверяют и&nbsp;ремонтируют ходовую и&nbsp;двигатель.<!--/b--></p>
+      <p data-bind="hours"><!--b:hours-->Ежедневно, 09:00–18:00<!--/b--></p>
+    </div>
+    <div class="workshop__art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="approach" aria-labelledby="approach-title">
+  <div class="wrap">
+    <h2 class="section-title" id="approach-title">Как обратиться</h2>
+    <ol class="steps">
+      <li><h3>Свяжитесь с мастером</h3>
+        <p><a href="tel:+79183440423">Позвоните</a> или <a href="#polomka">опишите поломку</a> на сайте и отправьте текст по СМС.</p></li>
+      <li><h3>Обсудите проблему</h3>
+        <p>Назовите модель машины и расскажите, когда появился стук, шум или другой симптом.</p></li>
+      <li><h3>Уточните время приезда</h3>
+        <p>Перед выездом спросите, когда мастер сможет принять машину и где въезд в мастерскую.</p></li>
+    </ol>
+  </div>
+</section>
 
 <section tabindex="-1" class="kontakty" id="kontakty" aria-labelledby="kontakty-title">
-  <div class="place">
-    <h2 class="place__title" id="kontakty-title" data-bind="short"><!--b:short-->Первомайская, 2<!--/b--></h2>
-    <p class="place__village" data-bind="place"><!--b:place-->Село Красногвардейское, Адыгея<!--/b--></p>
-    <div class="place__extras" data-bind="extras"><!--b:extras--><p class="place__extra">Ежедневно, 09:00–18:00</p><!--/b--></div>
-    <p class="place__phone"><a href="tel:+79183440423" data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></a></p>
-    <p class="place__extra" data-bind="directions"><!--b:directions-->Отметка по адресу может указывать на соседнее здание полицейского участка. Уточните въезд по телефону<!--/b--></p>
-    <div class="place__buttons">
-      <a class="btn btn--dark" href="tel:+79183440423">Позвонить</a>
+  <div class="wrap contact-grid">
+    <div class="place">
+      <h2 class="section-title" id="kontakty-title">Как проехать</h2>
+      <p class="place__village" data-bind="place"><!--b:place-->Село Красногвардейское, Адыгея<!--/b--></p>
+      <p class="place__street" data-bind="short"><!--b:short-->Первомайская, 2<!--/b--></p>
+      <div class="place__extras" data-bind="extras"><!--b:extras--><p class="place__extra">Ежедневно, 09:00–18:00</p><!--/b--></div>
+      <a class="place__phone" href="tel:+79183440423" data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></a>
+      <div class="place__buttons">
+        <a class="btn btn--main" href="tel:+79183440423">Позвонить</a>
+        <span data-bind="route"><!--b:route--><!--/b--></span>
+      </div>
     </div>
-  </div>
-  <div class="map">
-    <svg class="map__stub" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <g stroke="#F5E9DA" stroke-width="14" fill="none">
-        <path d="M-40 165 520 -22M125 -8 297 568M425 -8 557 568M80 576 620 360"/>
-        <path stroke-width="26" d="M-40 427 640 142"/>
-      </g>
-      <path fill="#17110C" d="M285 344c-16-18-45-46-45-77a45 45 0 1 1 90 0c0 31-29 59-45 77z"/>
-      <circle cx="285" cy="267" r="15" fill="#CB7C43"/>
-    </svg>
-    <div class="map__ask needs-js">
-      <button class="btn btn--dark" type="button" data-map>Показать карту</button>
-      <p>Поиск по адресу в Яндекс Картах.</p>
+    <div class="arrival">
+      <div class="entrance" data-bind="entrance"><!--b:entrance--><!--/b--></div>
+      <h3><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 30 28H2Z M16 11v9m0 2v3"/></svg>Где въезд?</h3>
+      <p data-bind="directions"><!--b:directions-->Отметка по адресу может указывать на соседнее здание полицейского участка. Уточните въезд по телефону<!--/b--></p>
+      <div class="map needs-js">
+        <button class="btn btn--line" type="button" data-map>Показать карту</button>
+        <p>Поиск по адресу в Яндекс Картах</p>
+      </div>
     </div>
   </div>
 </section>
@@ -160,15 +181,18 @@
 
 <footer class="footer">
   <div class="wrap footer__row">
+    <a class="footer__brand" href="#main"><img src="img/logo.svg" width="176" height="40" alt="АвтоСфера, к началу страницы"></a>
     <ul class="footer__list" data-bind="footer"><!--b:footer--><li>АвтоСфера, СТО</li><li>Село Красногвардейское, Первомайская, 2</li><li><a href="tel:+79183440423">+7&nbsp;918&nbsp;344-04-23</a></li><li>Ежедневно, 09:00–18:00</li><!--/b--></ul>
-    <a class="footer__policy" href="consent.html">Согласие на обработку данных</a>
-    <a class="footer__policy" href="privacy.html">Политика конфиденциальности</a>
+    <nav aria-label="Документы">
+      <a class="footer__policy" href="consent.html">Согласие на обработку данных</a>
+      <a class="footer__policy" href="privacy.html">Политика конфиденциальности</a>
+    </nav>
   </div>
 </footer>
 
 <div class="bar">
   <a class="btn btn--main" href="tel:+79183440423">Позвонить</a>
-  <a class="btn btn--line" href="#polomka">Описать поломку</a>
+  <a class="btn btn--line" href="#kontakty">Как проехать</a>
 </div>
 
 <script src="data.js" defer></script>

@@ -38,10 +38,6 @@
       (p ? 'll=' + p + '&z=16&pt=' + p + '%2Cpm2rdm' : 'mode=search&text=' + encodeURIComponent(fullAddress(d)));
   }
 
-  function photos(d) {
-    return (d.photos || []).filter(function (p) { return d.preview || !p.primer; });
-  }
-
   function jsonLd(d) {
     var a = d.address;
     var o = {
@@ -115,15 +111,15 @@
       }).join('');
     },
 
-    photos: function (d) {
-      var list = photos(d);
-      if (!list.length) return '';
-      var sample = list.some(function (p) { return p.primer; });
-      return '<div class="photos__row photos__row--' + Math.min(list.length, 3) + '">' + list.map(function (p) {
-        return '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" width="900" height="600" loading="lazy" decoding="async"' +
-          (p.focus ? ' style="object-position:' + esc(p.focus) + ' 50%"' : '') + '>';
-      }).join('') + '</div>' +
-      (d.preview && sample && d.photosNote ? '<p class="photos__note">' + esc(d.photosNote) + '</p>' : '');
+    workshop: function (d) { return typo(d.workshop); },
+    entrance: function (d) {
+      var photo = d.entrance;
+      if (!photo || !photo.src || !photo.alt) return '';
+      return '<img loading="lazy" src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '">';
+    },
+    route: function (d) {
+      return hasPoint(d) ? '<a class="btn btn--line" data-route href="' + esc(routeUrl(d)) +
+        '" target="_blank" rel="noopener noreferrer">Построить маршрут</a>' : '';
     },
 
     footer: function (d) {

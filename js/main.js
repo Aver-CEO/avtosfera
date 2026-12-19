@@ -51,6 +51,7 @@
     box.textContent = '';
     box.appendChild(f);
     f.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'nearest' });
   });
 
   /* ---- «Что с машиной?» ---- */
@@ -142,18 +143,17 @@
     } else copyDone(copyOld(t));
   });
 
-  /* ---- нижние кнопки скрыты, пока на экране блок «Что с машиной?» ---- */
+  // Скрываем панель, когда видны действия в самой странице.
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      root.classList.toggle('in-polomka', es[es.length - 1].isIntersecting);
-    }, { rootMargin: '-2px 0px -84px 0px' }).observe(section);
-  }
-
-  // Не дублируем основные действия, пока они видны на первом экране.
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      root.classList.toggle('in-hero', entries[0].isIntersecting);
-    }).observe($('.hero__buttons'));
+    function hideBarAt(element, state) {
+      new IntersectionObserver(function (entries) {
+        root.classList.toggle(state, entries[entries.length - 1].isIntersecting);
+      }, { rootMargin: '-2px 0px 0px' }).observe(element);
+    }
+    hideBarAt(section, 'in-polomka');
+    hideBarAt($('.hero__buttons'), 'in-hero');
+    hideBarAt($('.steps'), 'in-steps');
+    hideBarAt($('#kontakty'), 'in-contacts');
   }
 
   update();
