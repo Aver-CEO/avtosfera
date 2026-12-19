@@ -27,14 +27,6 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/exo-2-cyrillic.woff2" as="font" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" crossorigin>
-<script>
-(function (r, n) {
-  // Телефон: «Отправить СМС». Компьютер: «Скопировать текст».
-  if (/Android|iPhone|iPad|iPod/i.test(n.userAgent) || (/Macintosh/.test(n.userAgent) && n.maxTouchPoints > 1) ||
-      matchMedia('(hover: none) and (pointer: coarse)').matches) r.classList.add('sms');
-  else r.classList.add('copy');
-})(document.documentElement, navigator);
-</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -48,7 +40,7 @@
       <a href="#polomka">Что с машиной?</a>
       <a href="#kontakty">Как проехать</a>
     </nav>
-    <a class="header__phone" href="tel:+79183440423"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H3c-1 0-1 4 0 7 2 6 9 12 16 12 2 0 3-1 3-3v-2l-6-3-2 3c-3-1-6-4-7-7l3-2z"/></svg><span data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></span></a>
+    <a class="header__phone" href="tel:+79183440423"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H3c-1 0-1 4 0 7 2 6 9 12 16 12 2 0 3-1 3-3v-2l-6-3-2 3c-3-1-6-4-7-7l3-2z"/></svg><span class="header__call">Позвонить мастеру<span data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></span></span></a>
     <details class="menu">
       <summary aria-label="Меню"><span>Меню</span></summary>
       <nav class="menu__list" aria-label="Меню">
@@ -86,8 +78,8 @@
   <div class="wrap polomka__row">
     <div class="polomka__list">
       <h2 id="polomka-title">Что с машиной?</h2>
-      <p class="polomka__note needs-js">Выберите один или несколько симптомов. Составим сообщение мастеру, которое вы сможете отправить сами.</p>
-      <p class="polomka__note no-js">Позвоните или отправьте СМС на <a href="tel:+79183440423" data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></a>: напишите марку машины и что заметили.</p>
+      <p class="polomka__note needs-js">Выберите симптомы, чтобы подготовиться к разговору с мастером</p>
+      <p class="polomka__note no-js">Позвоните мастеру по номеру <a href="tel:+79183440423" data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></a> и расскажите, что заметили.</p>
     </div>
     <div class="polomka__options needs-js">
       <p class="error" id="error" role="alert" hidden></p>
@@ -105,17 +97,15 @@
     </div>
 
     <div class="panel needs-js">
-      <h3 class="panel__title">Сообщение мастеру</h3>
+      <h3 class="panel__title">Описание проблемы</h3>
       <label class="panel__label" for="car">Марка, модель и год (необязательно)</label>
       <input class="field" id="car" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Марка и год">
-      <p class="message is-empty" id="message">Здесь появится текст сообщения.</p>
-      <div class="panel__sms">
-        <a class="btn btn--main" aria-describedby="message" id="sms" href="sms:+79183440423">Открыть СМС</a>
-        <a class="btn btn--line" href="tel:+79183440423">Позвонить</a>
+      <p class="message is-empty" id="message">Здесь появится описание выбранных симптомов.</p>
+      <div class="panel__actions">
+        <a class="btn btn--main" href="tel:+79183440423">Позвонить мастеру</a>
+        <button class="btn panel__copy" aria-describedby="message" id="copy" type="button">Скопировать описание</button>
+        <p class="panel__note">Расскажите мастеру о выбранных симптомах и уточните время приезда</p>
       </div>
-      <p class="panel__note panel__note--sms">Проверьте текст и отправьте его в приложении сообщений.</p>
-      <button class="btn btn--main panel__copy" aria-describedby="message" id="copy" type="button">Скопировать текст</button>
-      <p class="panel__note panel__note--copy">Отправьте его СМС на <span class="nowrap" data-bind="phone"><!--b:phone-->+7&nbsp;918&nbsp;344-04-23<!--/b--></span> или прочитайте по телефону. Сайт ничего не сохраняет.</p>
       <p class="hidden-text" id="copied" role="status"></p>
     </div>
   </div>
@@ -144,8 +134,8 @@
   <div class="wrap">
     <h2 class="section-title" id="approach-title">Как обратиться</h2>
     <ol class="steps">
-      <li><h3>Свяжитесь с мастером</h3>
-        <p><a href="tel:+79183440423">Позвоните</a> или <a href="#polomka">опишите поломку</a> на сайте и отправьте текст по СМС.</p></li>
+      <li><h3>Позвоните мастеру</h3>
+        <p><a href="tel:+79183440423">Позвоните сразу</a> или сначала <a href="#polomka">выберите симптомы</a>, чтобы ничего не забыть во время разговора.</p></li>
       <li><h3>Обсудите проблему</h3>
         <p>Назовите модель машины и расскажите, когда появился стук, шум или другой симптом.</p></li>
       <li><h3>Уточните время приезда</h3>

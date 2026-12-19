@@ -36,7 +36,6 @@ for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
     return `<!--b:${key}-->${R.parts[key](d)}<!--/b-->`;
   });
   h = h.replace(/href="tel:[^"]*"/g, `href="tel:${d.phone.tel}"`)
-       .replace(/href="sms:[^"]*"/g, `href="sms:${d.phone.tel}"`)
        .replace(/(data-route href=")[^"]*"/g, (_, a) => a + R.esc(R.routeUrl(d)) + '"');
   if (page === '404.html') {
     const base = site ? new URL(site + '/').pathname : '/';

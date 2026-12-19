@@ -112,23 +112,34 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .header__phone,.hero__buttons a,.hero__fact{display:flex;align-items:center;gap:10px}
 .header__phone svg,.hero svg,.check svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .header__phone svg,.hero__buttons svg{fill:currentColor;stroke-width:1}
-.header__phone svg,.hero__fact svg{color:#f0443a}
-.header__phone{margin-left:auto;justify-content:center;min-height:44px;min-width:44px;border:2px solid var(--accent);border-radius:4px;text-decoration:none}
-.header__phone:hover,.nav a:hover,.menu summary:hover,.menu__phone{color:#ff736a}
+.hero__fact svg{color:#f0443a}
+.header__phone{justify-content:center;min-height:48px;background:var(--accent);color:#fff;border-radius:4px;text-decoration:none}
+.header__phone:hover{background:var(--accent-hover)}
+.header__call{font:700 16px/1.2 var(--body);text-align:center;white-space:nowrap}
+.header__call [data-bind]{display:block;margin-top:2px;font-size:14px;font-weight:500}
+.nav a:hover,.menu summary:hover,.menu__phone{color:#ff736a}
 .menu{margin-left:10px}
 .menu summary{justify-content:center;width:44px;margin:0;padding:0}
 .menu summary::after{content:"";width:24px;height:16px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat}
 .menu summary span{display:none}
 .menu__list{top:100%;max-height:calc(100svh - 76px);overflow:auto}
 .nav{margin:0 auto}
-.nav+.header__phone{margin-left:0;padding:0 16px}
+.nav+.header__phone{margin-left:0;padding:7px 16px}
 @media(max-width:899px){
-  body:not(.doc) .header__logo img{width:min(46vw,190px)}
-  .nav+.header__phone{margin-left:auto;padding:0}
-  .header__phone span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body:not(.doc) .header__logo{min-width:0;margin-right:8px}
+  body:not(.doc) .header__logo img{width:min(46vw,190px);max-width:100%}
+  .nav+.header__phone{margin-left:auto;flex:none}
+  .menu{flex:none}
   .bar .btn{min-height:48px}
   html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .in-hero .bar,html:not(.js) .bar{visibility:hidden;transform:translateY(100%)}
+}
+@media(max-width:540px){
+  .header__phone svg{display:none}
+  .header__call{font-size:clamp(12px,3.55vw,15px)}
+  .header__call [data-bind]{font-size:clamp(11px,3.2vw,13px)}
+  .nav+.header__phone{padding:6px 8px;min-height:44px}
+  .menu{margin-left:4px}
 }
 @media(min-width:900px){body:not(.doc) .header__row{min-height:74px}body:not(.doc) .header__logo img{width:min(16vw,206px)}}
 /* Первый экран */
@@ -204,12 +215,10 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .panel__label,.panel__note{font-size:15px;line-height:1.4;color:#dedede}
 .message{background:#141414;padding:14px;margin:14px 0;min-height:74px;overflow-wrap:anywhere;font-size:16px}
 .message.is-empty{color:#bbb}
-.panel__copy{width:100%}
-.panel__sms{display:flex;gap:10px}
-.panel__sms .btn{flex:1;padding:6px;font-size:16px}
-.panel__note{margin-top:12px}
-.copy .panel__sms,.copy .panel__note--sms,.sms .panel__note--copy{display:none}
-.sms .panel__copy{margin-top:8px;color:white;background:none;text-decoration:underline}
+.panel__actions .btn{width:100%;padding-inline:6px;font-size:16px}
+.panel__copy{min-height:44px;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.panel__copy:hover{color:#ff817a}
+.panel__note{margin-top:6px}
 @media(min-width:700px){.checks{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.check{font-size:16px}}
 @media(min-width:900px){
  .polomka__row{grid-template-columns:31% minmax(0,1fr);gap:32px 4%;padding-block:min(3.4vw,52px)}
@@ -222,9 +231,7 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
  .panel__label{grid-column:1;grid-row:2}
  .panel .field{grid-column:1;grid-row:3}
  .message{grid-column:2;grid-row:1/4;align-self:stretch;margin:0;min-width:0}
- .panel__copy,.panel__sms{grid-column:3;grid-row:1}
- .panel__note{grid-column:3;grid-row:2/4}
- .sms .panel__copy{grid-row:4}
+ .panel__actions{grid-column:3;grid-row:1/4}
 }
 @media(forced-colors:active){.check:has(:checked)::before{border:3px solid Highlight}.check:has(:checked){color:CanvasText}}
 

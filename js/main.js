@@ -62,8 +62,8 @@
   var otherBox = $('#other'), otherWrap = $('#other-wrap'), otherText = $('#other-text');
   var carText = $('#car');
   var out = $('#message'), error = $('#error');
-  var sms = $('#sms'), copy = $('#copy'), copied = $('#copied');
-  var isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  var copy = $('#copy'), copied = $('#copied');
+  var copyLabel = copy.textContent;
   var EMPTY = out.textContent;
   var text = '';
 
@@ -87,9 +87,8 @@
     if (out.textContent !== shown) out.textContent = shown;
     out.classList.toggle('is-empty', !text);
     section.classList.toggle('has-text', !!text);
-    sms.href = M.smsUrl(d.phone.tel, text, isApple);
     if (text || (otherBox.checked && !error.hidden) || (!otherBox.checked && !otherError.hidden)) setError('');
-    copy.textContent = 'Скопировать текст';
+    copy.textContent = copyLabel;
     copied.textContent = '';
   }
 
@@ -117,8 +116,6 @@
   });
   window.addEventListener('pageshow', update);
 
-  sms.addEventListener('click', function (e) { if (!ask()) e.preventDefault(); });
-
   function copyOld(t) {
     var a = document.createElement('textarea');
     a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
@@ -129,7 +126,7 @@
     return ok;
   }
   function copyDone(ok) {
-    if (ok) { copy.textContent = 'Текст скопирован'; copied.textContent = 'Текст скопирован'; return; }
+    if (ok) { copy.textContent = 'Описание скопировано'; copied.textContent = 'Описание скопировано'; return; }
     var r = document.createRange(); r.selectNodeContents(out);
     var s = getSelection(); s.removeAllRanges(); s.addRange(r);
     copy.textContent = 'Скопируйте выделенный текст';

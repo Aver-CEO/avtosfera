@@ -1,8 +1,8 @@
-/* Собирает сообщение мастеру. Без обращения к странице, поэтому легко проверить отдельно. */
+/* Собирает описание проблемы. Без обращения к странице, поэтому легко проверить отдельно. */
 (function (root) {
   'use strict';
 
-  // Убираем переносы, лишние пробелы и обрезанные половинки символов (иначе ссылка СМС сломается).
+  // Убираем переносы, лишние пробелы и обрезанные половинки символов.
   function clean(s) {
     return String(s || '')
       .replace(/[\uD800-\uDFFF]/gu, '')
@@ -26,13 +26,9 @@
     };
     var body = [pick(false), pick(true), other].filter(Boolean).map(sentence);
     if (!body.length) return '';
-    return ['Здравствуйте!'].concat(car ? sentence(car) : [], body, 'Когда можно подъехать?').join(' ');
+    if (car) body.unshift(sentence(car));
+    return body.join(' ');
   }
 
-  // iPhone ждёт & перед текстом, Android - ?
-  function smsUrl(tel, text, isApple) {
-    return 'sms:' + tel + (text ? (isApple ? '&' : '?') + 'body=' + encodeURIComponent(text) : '');
-  }
-
-  root.MESSAGE = { build: build, smsUrl: smsUrl };
+  root.MESSAGE = { build: build };
 })(typeof window !== 'undefined' ? window : globalThis);
