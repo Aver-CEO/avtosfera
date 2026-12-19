@@ -5,7 +5,7 @@
   // Убираем переносы, лишние пробелы и обрезанные половинки символов (иначе ссылка СМС сломается).
   function clean(s) {
     return String(s || '')
-      .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '$1')
+      .replace(/[\uD800-\uDFFF]/gu, '')
       .replace(/[\s\u0000-\u001F]+/g, ' ').trim();
   }
   function upper(s) { return s.charAt(0).toUpperCase() + s.slice(1); }

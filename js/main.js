@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var d = window.SITE, R = window.RENDER, M = window.MESSAGE;
+  if (!d || !R || !M) return;
   var root = document.documentElement;
   var $ = function (s, p) { return (p || document).querySelector(s); };
   var $$ = function (s, p) { return Array.prototype.slice.call((p || document).querySelectorAll(s)); };
@@ -27,6 +28,9 @@
   /* ---- меню на телефоне ---- */
   var menu = $('.menu');
   if (menu) {
+    menu.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
     document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     document.addEventListener('keydown', function (e) {
@@ -57,17 +61,22 @@
   var otherBox = $('#other'), otherWrap = $('#other-wrap'), otherText = $('#other-text');
   var carText = $('#car');
   var out = $('#message'), error = $('#error');
-  var rows = $('[data-checks]');
-  rows.style.setProperty('--rows', Math.ceil(d.issues.length / 2));
   var sms = $('#sms'), copy = $('#copy'), copied = $('#copied');
   var isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-  var phoneLayout = window.matchMedia('(max-width: 899px)');
   var EMPTY = out.textContent;
   var text = '';
 
   carText.placeholder = 'Например, Лада Гранта, 2016';
 
-  function setError(msg) { error.textContent = msg; error.hidden = !msg; }
+  var otherError = $('#other-error');
+  function setError(msg) {
+    var target = otherBox.checked ? otherError : error;
+    [error, otherError].forEach(function (el) {
+      el.textContent = el === target ? msg : '';
+      el.hidden = !el.textContent;
+    });
+    otherText.setAttribute('aria-invalid', String(!otherError.hidden));
+  }
 
   function update() {
     var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return d.issues[+b.dataset.issue]; });
@@ -78,7 +87,7 @@
     out.classList.toggle('is-empty', !text);
     section.classList.toggle('has-text', !!text);
     sms.href = M.smsUrl(d.phone.tel, text, isApple);
-    if (text || otherBox.checked) setError('');
+    if (text || (otherBox.checked && !error.hidden) || (!otherBox.checked && !otherError.hidden)) setError('');
     copy.textContent = 'Скопировать текст';
     copied.textContent = '';
   }
@@ -129,7 +138,7 @@
     if (!ask()) return;
     var t = text;
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(t).then(function () { copyDone(true); }, function () { copyDone(copyOld(t)); });
+      navigator.clipboard.writeText(t).then(function () { if (text === t) copyDone(true); }, function () { if (text === t) copyDone(copyOld(t)); });
     } else copyDone(copyOld(t));
   });
 
@@ -140,5 +149,13 @@
     }, { rootMargin: '-2px 0px -84px 0px' }).observe(section);
   }
 
+  // Не дублируем основные действия, пока они видны на первом экране.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      root.classList.toggle('in-hero', entries[0].isIntersecting);
+    }).observe($('.hero__buttons'));
+  }
+
   update();
+  root.classList.add('js');
 })();

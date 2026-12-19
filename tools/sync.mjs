@@ -15,7 +15,7 @@ const site = d.site.replace(/\/$/, '');
 
 // Открытый для поиска сайт без владельца, ИНН и режима работы не собираем.
 if (!d.preview) {
-  const need = { owner: 'владелец', inn: 'ИНН', hours: 'режим работы' };
+  const need = { site: 'адрес сайта', operatorAddress: 'адрес оператора', owner: 'владелец', inn: 'ИНН', hours: 'режим работы' };
   const empty = Object.keys(need).filter(k => !String(d[k] ?? '').trim());
   if (empty.length) {
     console.error('Ничего не записано. При preview: false заполните в data.js: ' + empty.map(k => `${k} (${need[k]})`).join(', ') + '.');
@@ -38,6 +38,10 @@ for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
   h = h.replace(/href="tel:[^"]*"/g, `href="tel:${d.phone.tel}"`)
        .replace(/href="sms:[^"]*"/g, `href="sms:${d.phone.tel}"`)
        .replace(/(data-route href=")[^"]*"/g, (_, a) => a + R.esc(R.routeUrl(d)) + '"');
+  if (page === '404.html') {
+    const base = site ? new URL(site + '/').pathname : '/';
+    h = h.replace(/<noscript><base href="[^"]*"/, () => '<noscript><base href="' + R.esc(base) + '"');
+  }
   if (page === 'index.html') {
     h = setMeta(h, 'name="description"', d.description);
     h = setMeta(h, 'property="og:description"', d.ogDescription);

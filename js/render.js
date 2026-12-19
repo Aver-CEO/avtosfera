@@ -16,7 +16,7 @@
 
   // Подставляет адрес и телефон в тексты из data.js
   function fill(d, s) {
-    return String(s || '').replace(/\{short\}/g, function () { return d.address.short; })
+    return String(s || '').replace(/\{hours\}/g, function () { return d.hours || ''; }).replace(/\{short\}/g, function () { return d.address.short; })
       .replace(/\{phone\}/g, function () { return d.phone.text; });
   }
   function street(d) { return [d.address.streetType, d.address.short].filter(Boolean).join(' '); }
@@ -59,6 +59,7 @@
     };
     if (hasPoint(d)) o.geo = { '@type': 'GeoCoordinates', latitude: +d.point.lat, longitude: +d.point.lon };
     if (d.site) { o.url = d.site.replace(/\/$/, '') + '/'; o.image = o.url + 'img/og.jpg'; }
+    o.description = fill(d, d.description);
     if (d.hoursSchema) o.openingHours = d.hoursSchema;
     if (d.email) o.email = d.email;
     o.makesOffer = d.services.map(function (s) {
@@ -67,7 +68,20 @@
     return JSON.stringify(o).replace(/</g, '\\u003c');
   }
 
+  var issueIcons = {
+    "shock": "M20 2l-3 4m-9 12-4 4M14 5l5 4M5 15l5 4M14 7l-7 9m10-7-7 9M10 8l7 3m-9 0 7 3m-9 0 7 3",
+    "pull": "M8 3 3 21M16 3l5 18M12 21v-4m0-4V9m0-4V3M7 14l-4-4 4-4M3 10h6",
+    "wheel": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 11Q12 6 22 11M3 13q7-1 7 9m4 0q0-10 7-9M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+    "engine": "M4 10h2l2-3h8l2 3h2l1-2h2v10h-2l-1-2h-2v3H9l-3-3H4ZM1 9v8m0-4h3m8-6V4M8 4h8",
+    "smoke": "M2 14h6l2 3h5v4H8l-3-3H2zM12 13c-4-4 4-5 0-10m4 10c-4-4 4-5 0-10m4 10c-4-4 4-5 0-10",
+    "temp": "M10 4a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0ZM12 9v8m5-12h3m-3 4h2M2 21q2-2 5 0t5 0q2-2 5 0t5 0",
+    "oil": "M2 10h3l3-3h5l4 4 5-2v3l-6 3-2 3H5v-6H2zM10 7V4M7 4h6M21 15q-3 5 0 5t0-5Z",
+    "tyre": "M14 2H8C1 2 1 22 8 22h6M20 12a6 10 0 1 1-12 0 6 10 0 1 1 12 0ZM17 12a3 6 0 1 1-6 0 3 6 0 1 1 6 0ZM4 8h4m-5 4h5m-4 4h4"
+};
+
   var parts = {
+    hours: function (d) { return esc(d.hours); },
+    directions: function (d) { return esc(d.directions); },
     phone: function (d) { return phone(d); },
     price: function (d) { return typo(d.priceNote); },
     lead: function (d) { return typo(fill(d, d.lead)); },
@@ -83,7 +97,7 @@
 
     issues: function (d) {
       return d.issues.map(function (it, i) {
-        return '<li><label class="check"><input type="checkbox" data-issue="' + i + '"><span>' + esc(it.label) + '</span></label></li>';
+        return '<li><label class="check"><input type="checkbox" data-issue="' + i + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (issueIcons[it.icon] || '') + '"/></svg><span>' + esc(it.label) + '</span></label></li>';
       }).join('');
     },
 
@@ -95,7 +109,7 @@
         return '<div class="group"><h3 class="group__title">' + typo(g.title) + '</h3>' +
           '<p class="group__note">' + typo(g.note) + '</p><ul class="group__list">' +
           list.map(function (s) {
-            return '<li class="service"><img class="service__icon" src="img/icons/' + esc(s.icon) + '.svg" alt="" width="104" height="58">' +
+            return '<li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/' + esc(s.icon) + '.svg" alt="" width="104" height="58">' +
               '<div><h4 class="service__title">' + typo(s.title) + '</h4><p class="service__text">' + typo(s.text) + '</p></div></li>';
           }).join('') + '</ul></div>';
       }).join('');
@@ -125,7 +139,9 @@
     // Для страницы политики
     operator: function (d) {
       var o = [d.owner, d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
-      return esc(d.type + ' «' + d.name + '»' + (o ? ', ' + o : '') + '. Адрес: ' + fullAddress(d) + '.').replace(/, (\d)/g, ',&nbsp;$1') +
+      var identity = o ? 'Оператор: ' + o + '. ' : 'Данные оператора уточняются. ';
+      var contact = d.operatorAddress ? ' Адрес для обращений: ' + d.operatorAddress + '.' : '';
+      return esc(identity + d.type + ' «' + d.name + '». Адрес СТО: ' + fullAddress(d) + '.' + contact).replace(/, (\d)/g, ',&nbsp;$1') +
         ' Телефон: <a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>.' +
         (d.email ? ' Почта: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>.' : '');
     },
