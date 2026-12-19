@@ -17,11 +17,15 @@
   $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + d.phone.tel; });
   $$('[data-route]').forEach(function (a) { a.href = R.routeUrl(d); });
   var robots = $('meta[name="robots"]');
-  if (d.preview && !robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots'; robots.content = 'noindex';
-    document.head.appendChild(robots);
-  } else if (!d.preview && robots && !robots.hasAttribute('data-always')) robots.remove();
+  // Снимать noindex может только успешная синхронизация HTML.
+  if (d.preview !== false || R.missingFields(d).length) {
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+    robots.content = 'noindex';
+  }
   var ld = $('#ld');
   if (ld) ld.textContent = R.jsonLd(d);
 
@@ -67,7 +71,12 @@
   var EMPTY = out.textContent;
   var text = '';
 
-  carText.placeholder = 'Например, Лада Гранта, 2016';
+  var narrow = window.matchMedia('(max-width: 359px)');
+  function updateCarHint() {
+    carText.placeholder = narrow.matches ? 'Лада Гранта, 2016' : 'Например, Лада Гранта, 2016';
+  }
+  updateCarHint();
+  if (narrow.addEventListener) narrow.addEventListener('change', updateCarHint);
 
   var otherError = $('#other-error');
   function setError(msg) {
