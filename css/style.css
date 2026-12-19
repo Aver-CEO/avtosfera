@@ -149,9 +149,10 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .hero__buttons svg{width:19px}
 .hero__buttons a:focus-visible,.panel .btn:focus-visible,.header__phone:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .hero__stage{margin:0;order:1;position:relative;aspect-ratio:16/9;background:#d92d25;clip-path:polygon(0 8%,100% 0,100% 100%,0 100%)}
-.hero__stage img,.hero__stage::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:24% 48%;clip-path:polygon(0 11%,100% 3%,100% 100%,0 100%)}
+.hero__crop,.hero__stage::after{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(0 11%,100% 3%,100% 100%,0 100%)}
+.hero__crop img{position:absolute;right:0;width:128%;height:100%;object-fit:cover;object-position:right 37%}
 .hero__stage::after{content:"";background:linear-gradient(0deg,#0009,transparent 28%)}
-.hero__stage figcaption{position:absolute;bottom:12px;right:var(--pad);font-size:13px;z-index:1;background:#141414df;padding:3px 8px}
+.hero__stage figcaption{position:absolute;bottom:12px;left:var(--pad);font-size:13px;z-index:1;background:#141414df;padding:3px 8px}
 @media(max-width:599px){
   .hero__buttons a{flex:1 1 auto}
   .check span{text-wrap:balance}
@@ -166,7 +167,9 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
   .hero__text{padding-block:clamp(38px,3.6vw,56px)}
   .hero h1{font-size:min(5.24vw,76px)}
   .hero__stage{position:absolute;inset:0 0 0 max(39%,calc(50% - 158px));aspect-ratio:auto;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);background:linear-gradient(105deg,#7f1915,#d92d25 22%)}
-  .hero__stage img,.hero__stage::after{clip-path:polygon(14.5% 0,100% 0,100% 100%,2.5% 100%);object-position:0 45%}
+  .hero__crop,.hero__stage::after{clip-path:polygon(14.5% 0,100% 0,100% 100%,2.5% 100%);}
+  .hero__crop img{width:122%;object-position:right 43%}
+  .hero__stage figcaption{left:7%}
   .hero__stage::after{background:linear-gradient(104deg,#14141499,transparent 33%),linear-gradient(0deg,#0007,transparent 22%)}
   .hero__lead{margin:28px 0 16px;font-size:min(2vw,28px)}
   .hero__buttons{gap:15px;margin-top:26px}
