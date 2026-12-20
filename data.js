@@ -3,6 +3,7 @@
    После правки запустите:  node tools/sync.mjs
    Он перенесёт данные в сам HTML, чтобы их видели поисковики и телефоны без JavaScript. */
 window.SITE = {
+  shareImage: 'img/brand/share.png',
   // true сохраняет noindex. Перед открытием проверьте фото, реквизиты и документы.
   preview: true,
 

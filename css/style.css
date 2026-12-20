@@ -43,8 +43,8 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 /* Шапка */
 .header{position:absolute;inset:0 0 auto;z-index:5}
 .header__row{display:flex;align-items:center;min-height:68px}
-.header__logo{padding:6px 0}
-.header__logo img{width:168px;height:auto}
+.header__logo{display:flex;align-items:center;min-height:44px;padding:6px 0}
+.header__logo img{width:194px;height:auto}
 .nav,.header__phone{display:none}
 .nav a,.header__phone{text-decoration:none}
 .menu{margin-left:auto}
@@ -72,7 +72,7 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
   .bar,.menu{display:none}
 
   .header__row{min-height:84px}
-  .header__logo img{width:calc(100px + 92 * var(--u))}
+  .header__logo img{width:calc(148px + 76 * var(--u))}
   .nav{display:flex;gap:calc(32 * var(--u));margin-left:calc(56 * var(--u));font-size:16px;font-weight:500}
   .nav a,.header__phone{display:flex;align-items:center;min-height:44px}
   .header__phone{margin-left:auto;font-weight:650;font-size:calc(12px + 8 * var(--u))}
@@ -127,7 +127,7 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .nav+.header__phone{margin-left:0;padding:7px 16px}
 @media(max-width:899px){
   body:not(.doc) .header__logo{min-width:0;margin-right:8px}
-  body:not(.doc) .header__logo img{width:min(46vw,190px);max-width:100%}
+  body:not(.doc) .header__logo img{width:min(46vw,224px);max-width:100%}
   .nav+.header__phone{margin-left:auto;flex:none}
   .menu{flex:none}
   .bar .btn{min-height:48px}
@@ -141,7 +141,8 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
   .nav+.header__phone{padding:6px 8px;min-height:44px}
   .menu{margin-left:4px}
 }
-@media(min-width:900px){body:not(.doc) .header__row{min-height:74px}body:not(.doc) .header__logo img{width:min(16vw,206px)}}
+@media(max-width:374px){body:not(.doc) .header__row{padding-inline:10px}}
+@media(min-width:900px){body:not(.doc) .header__row{min-height:74px}body:not(.doc) .header__logo img{width:min(18vw,224px)}}
 /* Первый экран */
 .hero{display:flex;flex-direction:column;position:relative;isolation:isolate;background:var(--grain),linear-gradient(115deg,#202020,#101010 60%);overflow:hidden}
 .hero__text{width:100%;padding-block:32px 26px}
@@ -308,7 +309,7 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .footer a{display:flex;align-items:center;min-height:44px;width:fit-content;text-underline-offset:4px}
 .footer__list a{text-decoration:none;color:#fff;font-size:18px;font-weight:650}
 .footer__policy{text-decoration-color:#858585}
-.footer__brand img{max-width:100%;height:auto}
+.footer__brand img{width:clamp(188px,16vw,224px);max-width:100%;height:auto}
 @media(min-width:760px){
   .footer__row{grid-template-columns:auto 1fr auto;gap:5%;align-items:start}
   .footer__list{padding-top:10px}

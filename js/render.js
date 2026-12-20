@@ -54,7 +54,7 @@
       }
     };
     if (hasPoint(d)) o.geo = { '@type': 'GeoCoordinates', latitude: +d.point.lat, longitude: +d.point.lon };
-    if (d.site) { o.url = d.site.replace(/\/$/, '') + '/'; o.image = o.url + 'img/og.jpg'; }
+    if (d.site) { o.url = d.site.replace(/\/$/, '') + '/'; o.image = o.url + d.shareImage; o.logo = o.url + 'img/brand/logo-dark.svg'; }
     o.description = fill(d, d.description);
     if (d.hoursSchema) o.openingHours = d.hoursSchema;
     if (d.email) o.email = d.email;

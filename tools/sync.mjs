@@ -51,7 +51,7 @@ for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
     if (d.preview) out.push('<meta name="robots" content="noindex">');
     if (page === 'index.html') {
       if (url) out.push(`<link rel="canonical" href="${url}">`, `<meta property="og:url" content="${url}">`);
-      out.push(`<meta property="og:image" content="${site ? site + '/' : ''}img/og.jpg">`,
+      out.push(`<meta property="og:image" content="${site ? site + '/' : ''}${R.esc(d.shareImage)}">`,
         `<script type="application/ld+json" id="ld">${R.jsonLd(d)}</script>`);
     }
     return ['<!--head-->', ...out, '<!--/head-->'].join('\n');

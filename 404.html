@@ -11,16 +11,18 @@
 // Страница открывается по любому адресу, поэтому сначала выясняем, где корень сайта.
 (function (l) {
   var root = l.protocol === 'file:' ? './' : /\.github\.io$/.test(l.hostname) ? '/' + encodeURI(l.pathname.split('/')[1]) + '/' : '/';
-  document.write('<base href="' + root + '"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">');
+  document.write('<base href="' + root + '"><link rel="stylesheet" href="css/style.css">');
 })(location);
 </script>
 <noscript><base href="/avtosfera/"><link rel="stylesheet" href="css/style.css"></noscript>
+<link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 </head>
 <body class="doc">
 <header class="header"><div class="wrap header__row">
-  <a class="header__logo" href="index.html">
-    <script>document.write('<img src="img/logo.svg" alt="АвтоСфера, на главную" width="248" height="56">');</script>
-    <noscript>АвтоСфера</noscript>
+  <a class="header__logo" href="index.html" aria-label="АвтоСфера, на главную">
+    <img src="img/brand/logo-dark.svg" alt="АвтоСфера" width="599" height="103">
   </a>
 </div></header>
 <main>
