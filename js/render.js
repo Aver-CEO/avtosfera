@@ -65,6 +65,7 @@
   }
 
   var issueIcons = {
+    "other": "M5 12h.1m6.9 0h.1m6.9 0h.1",
     "shock": "M20 2l-3 4m-9 12-4 4M14 5l5 4M5 15l5 4M14 7l-7 9m10-7-7 9M10 8l7 3m-9 0 7 3m-9 0 7 3",
     "pull": "M8 3 3 21M16 3l5 18M12 21v-4m0-4V9m0-4V3M7 14l-4-4 4-4M3 10h6",
     "wheel": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 11Q12 6 22 11M3 13q7-1 7 9m4 0q0-10 7-9M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
@@ -74,6 +75,18 @@
     "oil": "M2 10h3l3-3h5l4 4 5-2v3l-6 3-2 3H5v-6H2zM10 7V4M7 4h6M21 15q-3 5 0 5t0-5Z",
     "tyre": "M14 2H8C1 2 1 22 8 22h6M20 12a6 10 0 1 1-12 0 6 10 0 1 1 12 0ZM17 12a3 6 0 1 1-6 0 3 6 0 1 1 6 0ZM4 8h4m-5 4h5m-4 4h4"
 };
+
+  // Общая проверка для статической сборки и страницы с включённым JS.
+  function missingFields(d) {
+    var required = ['site', 'owner', 'ownerStatus', 'inn', 'email', 'operatorAddress', 'hours'];
+    return required.filter(function (key) {
+      return typeof d[key] !== 'string' || !d[key].trim();
+    });
+  }
+
+  function ownerName(d) {
+    return [d.owner, d.ownerStatus].filter(Boolean).join(', ');
+  }
 
   var parts = {
     hours: function (d) { return esc(d.hours); },
@@ -93,7 +106,9 @@
 
     issues: function (d) {
       return d.issues.map(function (it, i) {
-        return '<li><label class="check"><input type="checkbox" data-issue="' + i + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (issueIcons[it.icon] || '') + '"/></svg><span>' + esc(it.label) + '</span></label></li>';
+        var wide = it.icon === 'other' ? ' class="other"' : '';
+        return '<li' + wide + '><label class="check"><input type="radio" name="issue" autocomplete="off" aria-controls="recommendation" data-issue="' + i + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + issueIcons[it.icon] + '"/></svg><span>' + esc(it.label) + '</span></label></li>';
       }).join('');
     },
 
@@ -126,15 +141,16 @@
       var items = [esc(d.name + ', ' + d.type), esc(d.address.village.replace(/^./, function (c) { return c.toUpperCase(); }) + ', ' + d.address.short),
         '<a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>'];
       if (d.hours) items.push(esc(d.hours));
-      if (d.owner) items.push(esc(d.owner));
+      if (ownerName(d)) items.push(esc(ownerName(d)));
+      if (d.operatorAddress) items.push('Адрес для обращений: ' + esc(d.operatorAddress));
       if (d.inn) items.push('ИНН ' + esc(d.inn));
       if (d.email) items.push('<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>');
       return items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     },
 
-    // Для страницы политики
+    // Для политики и согласия
     operator: function (d) {
-      var o = [d.owner, d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
+      var o = [ownerName(d), d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
       var identity = o ? 'Оператор: ' + o + '. ' : 'Данные оператора уточняются. ';
       var contact = d.operatorAddress ? ' Адрес для обращений: ' + d.operatorAddress + '.' : '';
       return esc(identity + d.type + ' «' + d.name + '». Адрес СТО: ' + fullAddress(d) + '.' + contact).replace(/, (\d)/g, ',&nbsp;$1') +
@@ -146,5 +162,5 @@
     }
   };
 
-  root.RENDER = { parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc, fill: fill };
+  root.RENDER = { missingFields: missingFields, parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc, fill: fill };
 })(typeof window !== 'undefined' ? window : globalThis);

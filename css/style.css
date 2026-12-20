@@ -58,7 +58,7 @@ html:not(.js) .needs-js,html.js .no-js{display:none}
 /* Нижние кнопки на телефоне */
 .bar{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line)}
 .bar .btn{padding:8px 5px;font-size:15px}
-.in-polomka .bar,.in-contacts .bar,.in-steps .bar,.typing .bar,body:has(main :focus-visible,footer :focus-visible,.menu[open]) .bar{visibility:hidden;transform:translateY(100%)}
+.in-polomka .bar,.in-contacts .bar,.in-steps .bar,body:has(main :focus-visible,footer :focus-visible,.menu[open]) .bar{visibility:hidden;transform:translateY(100%)}
 
 @media (max-width:899px){
   .footer{padding-bottom:env(safe-area-inset-bottom)}
@@ -110,7 +110,7 @@ body{
 }
 body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px solid var(--line)}
 .header__phone,.hero__buttons a,.hero__fact{display:flex;align-items:center;gap:10px}
-.header__phone svg,.hero svg,.check svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.header__phone svg,.hero svg,.check svg,.panel__icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .header__phone svg,.hero__buttons svg{fill:currentColor;stroke-width:1}
 .hero__fact svg{color:#f0443a}
 .header__phone{justify-content:center;min-height:48px;background:var(--accent);color:#fff;border-radius:4px;text-decoration:none}
@@ -204,35 +204,30 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
 .check:has(:checked)::before{background:linear-gradient(#d92d25,#bc2019);border-color:#b7211a}
 .check:has(:checked)::after{content:"";position:absolute;right:10px;top:10px;width:6px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .check:has(:focus-visible)::before{outline:3px solid #141414;outline-offset:2px}
-.other{margin:12px 6px 0}
+.other{grid-column:1/-1}
 .other .check{min-height:48px;flex-direction:row;padding:6px}
 .other .check svg{stroke-width:3}
-.other__field{padding-top:16px}
-.error{color:#8f1711;font-weight:600;margin-bottom:12px}
-.field{display:block;width:100%;margin-top:7px;min-height:48px;padding:10px 12px;border:1px solid #858585;border-radius:2px;font:400 16px/1.4 var(--body);background:white;color:#141414}
-.field::placeholder{color:#595959}
-.panel{grid-column:1/-1;background:#252525;color:white;padding:22px;min-width:0}
-.panel__title{font-size:22px;margin-bottom:14px}
-.panel__label,.panel__note{font-size:15px;line-height:1.4;color:#dedede}
-.message{background:#141414;padding:14px;margin:14px 0;min-height:74px;overflow-wrap:anywhere;font-size:16px}
-.message.is-empty{color:#bbb}
-.panel__actions .btn{width:100%;padding-inline:6px;font-size:16px}
-.panel__copy{min-height:44px;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
-.panel__copy:hover{color:#ff817a}
-.panel__note{margin-top:6px}
-@media(min-width:700px){.checks{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.check{font-size:16px}}
+.panel{grid-column:1/-1;display:grid;align-items:center;gap:16px;overflow:clip;background:#252525;color:white;padding:22px;min-width:0}
+.panel__icon{color:#fff;justify-self:center;display:grid;place-items:center;position:relative}
+.panel__icon svg{width:42px;height:42px}
+.panel__title{font-size:clamp(21px,2vw,28px);line-height:1.15;margin-bottom:8px}
+.panel__text{font-size:16px;line-height:1.45;color:#e9e8e5}
+.panel__actions{text-align:center;display:grid;gap:10px;font-weight:600}
+.panel__actions .btn{width:100%;padding-inline:12px;font-size:16px}
+.panel--warning{box-shadow:inset 5px 0 var(--accent)}
+.panel--warning .panel__icon::after{content:"!";position:absolute;top:-6px;right:-10px;background:var(--accent);color:#fff;font:bold 18px/24px var(--body);width:24px;text-align:center;border-radius:50%}
+@media(min-width:700px){
+ .panel{grid-template-columns:auto 1fr minmax(200px,22%);gap:clamp(20px,2.5vw,38px);padding:26px}
+ .panel__icon svg{width:clamp(48px,5vw,68px);height:auto}
+ .checks{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .check{font-size:16px}
+}
 @media(min-width:900px){
  .polomka__row{grid-template-columns:31% minmax(0,1fr);gap:32px 4%;padding-block:min(3.4vw,52px)}
  .polomka h2{font-size:min(3.25vw,48px)}
  .polomka__note{font-size:clamp(16px,1.34vw,19px)}
  .check{min-height:clamp(110px,8.5vw,126px);font-size:clamp(15px,1.24vw,18px);padding:14px}
  .check svg{width:37px;height:37px}
- .panel{display:grid;grid-template-columns:31% 1fr 25%;column-gap:3%;align-items:center;padding:26px}
- .panel__title{grid-column:1;grid-row:1;margin:0 0 4px}
- .panel__label{grid-column:1;grid-row:2}
- .panel .field{grid-column:1;grid-row:3}
- .message{grid-column:2;grid-row:1/4;align-self:stretch;margin:0;min-width:0}
- .panel__actions{grid-column:3;grid-row:1/4}
 }
 @media(forced-colors:active){.check:has(:checked)::before{border:3px solid Highlight}.check:has(:checked){color:CanvasText}}
 

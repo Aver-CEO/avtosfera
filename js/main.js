@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  var d = window.SITE, R = window.RENDER, M = window.MESSAGE;
-  if (!d || !R || !M) return;
+  var d = window.SITE, R = window.RENDER;
+  if (!d || !R) return;
   var root = document.documentElement;
   var $ = function (s, p) { return (p || document).querySelector(s); };
   var $$ = function (s, p) { return Array.prototype.slice.call((p || document).querySelectorAll(s)); };
@@ -17,11 +17,15 @@
   $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + d.phone.tel; });
   $$('[data-route]').forEach(function (a) { a.href = R.routeUrl(d); });
   var robots = $('meta[name="robots"]');
-  if (d.preview && !robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots'; robots.content = 'noindex';
-    document.head.appendChild(robots);
-  } else if (!d.preview && robots && !robots.hasAttribute('data-always')) robots.remove();
+  // Снимать noindex может только успешная синхронизация HTML.
+  if (d.preview !== false || R.missingFields(d).length) {
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+    robots.content = 'noindex';
+  }
   var ld = $('#ld');
   if (ld) ld.textContent = R.jsonLd(d);
 
@@ -58,86 +62,43 @@
   var section = $('#polomka');
   if (!section) return;
 
-  var boxes = $$('[data-issue]', section);
-  var otherBox = $('#other'), otherWrap = $('#other-wrap'), otherText = $('#other-text');
-  var carText = $('#car');
-  var out = $('#message'), error = $('#error');
-  var copy = $('#copy'), copied = $('#copied');
-  var copyLabel = copy.textContent;
-  var EMPTY = out.textContent;
-  var text = '';
+  var panel = $('#recommendation');
+  var info = $('.panel__info', panel);
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  carText.placeholder = 'Например, Лада Гранта, 2016';
+  function recommend(input, animate) {
+    var item = d.issues[input.dataset.issue];
+    var previous = panel.getBoundingClientRect().height;
+    panel.hidden = false;
+    panel.classList.toggle('panel--warning', !!item.warning);
+    $('.panel__icon', panel).replaceChildren(input.nextElementSibling.cloneNode(true));
+    $('.panel__title', panel).textContent = item.title;
+    $('.panel__text', panel).textContent = item.text;
+    $('#recommendation-status').textContent = item.title + '. ' + item.text;
 
-  var otherError = $('#other-error');
-  function setError(msg) {
-    var target = otherBox.checked ? otherError : error;
-    [error, otherError].forEach(function (el) {
-      el.textContent = el === target ? msg : '';
-      el.hidden = !el.textContent;
-    });
-    otherText.setAttribute('aria-invalid', String(!otherError.hidden));
-  }
-
-  function update() {
-    var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return d.issues[+b.dataset.issue]; });
-    otherWrap.hidden = !otherBox.checked;
-    text = M.build(picked, otherBox.checked ? otherText.value : '', carText.value);
-    var shown = text || EMPTY;
-    if (out.textContent !== shown) out.textContent = shown;
-    out.classList.toggle('is-empty', !text);
-    section.classList.toggle('has-text', !!text);
-    if (text || (otherBox.checked && !error.hidden) || (!otherBox.checked && !otherError.hidden)) setError('');
-    copy.textContent = copyLabel;
-    copied.textContent = '';
-  }
-
-  function ask() {
-    if (text) return true;
-    var field;
-    if (otherBox.checked) { setError('Напишите в поле «Другое», что случилось.'); field = otherText; }
-    else { setError('Выберите симптом или заполните «Другое».'); field = boxes[0]; }
-    field.focus({ preventScroll: true });
-    (otherBox.checked ? otherWrap : error).scrollIntoView({ block: 'center' });
-    return false;
+    if (!animate || reduced.matches || !panel.animate) return;
+    panel.getAnimations().forEach(function (a) { a.cancel(); });
+    info.getAnimations().forEach(function (a) { a.cancel(); });
+    var height = panel.getBoundingClientRect().height;
+    // На узком экране верхние плитки могут находиться на целый экран выше ответа.
+    // При управлении стрелками оставляем фокус и область просмотра на плитках.
+    var below = panel.getBoundingClientRect().bottom - window.innerHeight + 16;
+    if (below > 0 && !input.matches(':focus-visible')) {
+      window.scrollBy({ top: below, behavior: 'smooth' });
+    }
+    panel.animate([{ height: previous + 'px', opacity: previous ? 1 : 0 },
+      { height: height + 'px', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    info.animate([{ opacity: 0, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
   }
 
   section.addEventListener('change', function (e) {
-    if (e.target.type !== 'checkbox') return;
-    update();
-    if (e.target === otherBox && otherBox.checked) otherText.focus();
+    if (e.target.matches('[data-issue]:checked')) recommend(e.target, true);
   });
-  [otherText, carText].forEach(function (f) {
-    f.addEventListener('input', update);
-    f.addEventListener('keydown', function (e) { if (e.key === 'Enter') f.blur(); });
-    // Пока открыта клавиатура, закреплённые панели убираем.
-    f.addEventListener('focus', function () { root.classList.add('typing'); });
-    f.addEventListener('blur', function () { root.classList.remove('typing'); });
-  });
-  window.addEventListener('pageshow', update);
-
-  function copyOld(t) {
-    var a = document.createElement('textarea');
-    a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(a); a.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { /* ниже покажем подсказку */ }
-    a.remove(); copy.focus({ preventScroll: true });
-    return ok;
-  }
-  function copyDone(ok) {
-    if (ok) { copy.textContent = 'Описание скопировано'; copied.textContent = 'Описание скопировано'; return; }
-    var r = document.createRange(); r.selectNodeContents(out);
-    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    copy.textContent = 'Скопируйте выделенный текст';
-    copied.textContent = 'Скопируйте выделенный текст';
-  }
-  copy.addEventListener('click', function () {
-    if (!ask()) return;
-    var t = text;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(t).then(function () { if (text === t) copyDone(true); }, function () { if (text === t) copyDone(copyOld(t)); });
-    } else copyDone(copyOld(t));
+  window.addEventListener('pageshow', function () {
+    var selected = $('[data-issue]:checked', section);
+    if (selected) recommend(selected, false);
+    else panel.hidden = true;
   });
 
   // Скрываем панель, когда видны действия в самой странице.
@@ -153,6 +114,5 @@
     hideBarAt($('#kontakty'), 'in-contacts');
   }
 
-  update();
   root.classList.add('js');
 })();
