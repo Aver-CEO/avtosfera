@@ -2,6 +2,7 @@
 // Запускать после каждой правки data.js и перед публикацией. Зависимостей нет.
 import catalog from '../price-data.mjs';
 import { renderCatalog, startPrices } from './catalog.mjs';
+import { pages } from './pages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -41,7 +42,7 @@ const setMeta = (h, attr, text) => {
 
 d.startPrices = startPrices(catalog);
 const listing = renderCatalog(catalog, R.esc);
-for (const page of ['index.html', 'prices.html', 'privacy.html', 'consent.html', '404.html']) {
+for (const page of pages) {
   let h = fs.readFileSync(at(page), 'utf8');
   if (page === 'prices.html') {
     const home = fs.readFileSync(at('index.html'), 'utf8');

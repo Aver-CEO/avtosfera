@@ -1,6 +1,7 @@
 // node tools/check-preview.mjs проверяет только временные копии страниц.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { pages } from './pages.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avtosfera-preview-'));
-const pages = ['index.html', 'privacy.html', 'consent.html', 'prices.html', '404.html'];
 const source = fs.readFileSync(path.join(root, 'data.js'), 'utf8');
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 const run = changes => {
@@ -17,7 +17,7 @@ const run = changes => {
 };
 
 try {
-  for (const f of [...pages, 'tools/sync.mjs', 'tools/catalog.mjs', 'price-data.mjs', 'js/render.js', 'robots.txt']) {
+  for (const f of [...pages, 'tools/pages.mjs', 'tools/sync.mjs', 'tools/catalog.mjs', 'price-data.mjs', 'js/render.js', 'robots.txt']) {
     const target = path.join(dir, f);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(path.join(root, f), target);
@@ -52,7 +52,7 @@ try {
   }
   assert.ok(!fs.existsSync(path.join(dir, 'sitemap.xml')));
   assert.equal(run({ ...markers, preview: true }).status, 0);
-  for (const f of pages.slice(0, 3)) {
+  for (const f of ['index.html', 'privacy.html', 'consent.html']) {
     const html = read(f);
     for (const value of ['TEST&lt;OWNER&gt;', markers.ownerStatus, 'TEST_INN', 'TEST&amp;ADDRESS', markers.email]) assert.ok(html.includes(value), f);
     assert.ok(!html.includes('TEST<OWNER>') && !html.includes('ОГРНИП'));
