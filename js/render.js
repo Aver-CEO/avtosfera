@@ -75,6 +75,18 @@
     "tyre": "M14 2H8C1 2 1 22 8 22h6M20 12a6 10 0 1 1-12 0 6 10 0 1 1 12 0ZM17 12a3 6 0 1 1-6 0 3 6 0 1 1 6 0ZM4 8h4m-5 4h5m-4 4h4"
 };
 
+  // Общая проверка для статической сборки и страницы с включённым JS.
+  function missingFields(d) {
+    var required = ['site', 'owner', 'ownerStatus', 'inn', 'email', 'operatorAddress', 'hours'];
+    return required.filter(function (key) {
+      return typeof d[key] !== 'string' || !d[key].trim();
+    });
+  }
+
+  function ownerName(d) {
+    return [d.owner, d.ownerStatus].filter(Boolean).join(', ');
+  }
+
   var parts = {
     hours: function (d) { return esc(d.hours); },
     directions: function (d) { return esc(d.directions); },
@@ -126,15 +138,16 @@
       var items = [esc(d.name + ', ' + d.type), esc(d.address.village.replace(/^./, function (c) { return c.toUpperCase(); }) + ', ' + d.address.short),
         '<a href="tel:' + esc(d.phone.tel) + '">' + phone(d) + '</a>'];
       if (d.hours) items.push(esc(d.hours));
-      if (d.owner) items.push(esc(d.owner));
+      if (ownerName(d)) items.push(esc(ownerName(d)));
+      if (d.operatorAddress) items.push('Адрес для обращений: ' + esc(d.operatorAddress));
       if (d.inn) items.push('ИНН ' + esc(d.inn));
       if (d.email) items.push('<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>');
       return items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     },
 
-    // Для страницы политики
+    // Для политики и согласия
     operator: function (d) {
-      var o = [d.owner, d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
+      var o = [ownerName(d), d.inn && 'ИНН ' + d.inn].filter(Boolean).join(', ');
       var identity = o ? 'Оператор: ' + o + '. ' : 'Данные оператора уточняются. ';
       var contact = d.operatorAddress ? ' Адрес для обращений: ' + d.operatorAddress + '.' : '';
       return esc(identity + d.type + ' «' + d.name + '». Адрес СТО: ' + fullAddress(d) + '.' + contact).replace(/, (\d)/g, ',&nbsp;$1') +
@@ -146,5 +159,5 @@
     }
   };
 
-  root.RENDER = { parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc, fill: fill };
+  root.RENDER = { missingFields: missingFields, parts: parts, jsonLd: jsonLd, routeUrl: routeUrl, mapUrl: mapUrl, esc: esc, fill: fill };
 })(typeof window !== 'undefined' ? window : globalThis);
