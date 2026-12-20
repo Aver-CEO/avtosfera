@@ -30,7 +30,6 @@ a{color:inherit}
 .skip{position:absolute;left:8px;top:-80px;z-index:20;padding:12px 18px;background:var(--accent);color:var(--on-accent);font-weight:600}
 .skip:focus{top:8px}
 main[tabindex="-1"]:focus,section[tabindex="-1"]:focus{outline-offset:-3px}
-#other-error{margin-top:8px}
 html:not(.js) .needs-js,html.js .no-js{display:none}
 
 /* Кнопки */
@@ -322,3 +321,14 @@ body:not(.doc) .header{position:relative;background:var(--bg);border-bottom:1px 
   .bar a:focus-visible{outline-color:white}
 }
 @media print{.bar,.map,.hero__stage,.polomka{display:none}}
+
+/* Ссылки на прайс и почту */
+.nav [aria-current],.menu__list [aria-current]{color:#ff817a}
+@media(min-width:900px) and (max-width:1020px){.nav{gap:14px;font-size:15px}}
+.service__price{font-weight:650;margin-top:12px;color:#fff;font-size:16px}
+.all-prices{margin-top:24px}
+.panel__link,.place__email a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff;font-size:16px;text-underline-offset:4px;text-decoration-color:#ff817a}
+.panel__link:hover,.place__email a:hover{color:#ff817a}
+.footer__list a[href^="mailto"]{font-size:16px;overflow-wrap:anywhere}
+.footer__list li,.place{min-width:0}
+@media(min-width:1120px){.footer__list li:has(a[href^="mailto"]){grid-column:1/-1}}

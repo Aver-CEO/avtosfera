@@ -1,5 +1,7 @@
 // Переносит data.js в сам HTML: node tools/sync.mjs
 // Запускать после каждой правки data.js и перед публикацией. Зависимостей нет.
+import catalog from '../price-data.mjs';
+import { renderCatalog, startPrices } from './catalog.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -37,8 +39,23 @@ const setMeta = (h, attr, text) => {
   return h.replace(re, (_, a) => a + R.esc(R.fill(d, text)) + '"');
 };
 
-for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
+d.startPrices = startPrices(catalog);
+const listing = renderCatalog(catalog, R.esc);
+for (const page of ['index.html', 'prices.html', 'privacy.html', 'consent.html', '404.html']) {
   let h = fs.readFileSync(at(page), 'utf8');
+  if (page === 'prices.html') {
+    const home = fs.readFileSync(at('index.html'), 'utf8');
+    const header = home.slice(home.indexOf('<header'), home.indexOf('</header>') + 9)
+      .replaceAll('href="#main"', 'href="index.html"').replaceAll('href="#uslugi"', 'href="index.html#uslugi"')
+      .replaceAll('href="#polomka"', 'href="index.html#polomka"').replaceAll('href="prices.html"', 'href="prices.html" aria-current="page"');
+    const bottom = home.slice(home.indexOf('<section tabindex="-1" class="kontakty"'), home.indexOf('<div class="bar">'));
+    for (const [key, html] of Object.entries({ 'shared-header': header, 'shared-bottom': bottom, catalog: listing,
+      counts: 'Услуг: ' + catalog.reduce((sum, group) => sum + group.items.length, 0) })) {
+      const start = '<!--' + key + '-->', end = '<!--/' + key + '-->';
+      if (!h.includes(start) || !h.includes(end)) throw new Error('Нет блока ' + key);
+      h = h.slice(0, h.indexOf(start) + start.length) + html + h.slice(h.indexOf(end));
+    }
+  }
   h = h.replace(/<!--b:([\w-]+)-->[\s\S]*?<!--\/b-->/g, (_, key) => {
     if (!R.parts[key]) throw new Error(`${page}: нет куска ${key}`);
     return `<!--b:${key}-->${R.parts[key](d)}<!--/b-->`;
@@ -57,6 +74,10 @@ for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
     const url = site && `${site}/${page === 'index.html' ? '' : page}`;
     const out = [];
     if (d.preview) out.push('<meta name="robots" content="noindex">');
+    if (page === 'prices.html') {
+      out.push('<link rel="canonical" href="' + R.esc(url) + '">', '<meta property="og:url" content="' + R.esc(url) + '">',
+        '<meta property="og:image" content="' + R.esc(site + '/' + d.shareImage) + '">');
+    }
     if (page === 'index.html') {
       if (url) out.push(`<link rel="canonical" href="${R.esc(url)}">`, `<meta property="og:url" content="${R.esc(url)}">`);
       out.push(`<meta property="og:image" content="${site ? R.esc(site) + '/' : ''}${R.esc(d.shareImage)}">`,
@@ -70,7 +91,7 @@ for (const page of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
 // Пока включён preview, страницы закрыты через noindex. Запрет в robots.txt помешал бы его увидеть.
 fs.writeFileSync(at('robots.txt'), 'User-agent: *\nAllow: /\n' + (site && !d.preview ? `\nSitemap: ${site}/sitemap.xml\n` : ''));
 if (site && !d.preview) {
-  fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${R.esc(site)}/</loc></url>\n<url><loc>${R.esc(site)}/privacy.html</loc></url>\n<url><loc>${R.esc(site)}/consent.html</loc></url>\n</urlset>\n`);
+  fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${R.esc(site)}/</loc></url>\n<url><loc>${R.esc(site)}/prices.html</loc></url>\n<url><loc>${R.esc(site)}/privacy.html</loc></url>\n<url><loc>${R.esc(site)}/consent.html</loc></url>\n</urlset>\n`);
 } else fs.rmSync(at('sitemap.xml'), { force: true });
 
 console.log('Готово.', d.preview ? 'Сайт закрыт от поиска (preview: true).' : 'Сайт открыт для поиска.', site ? '' : 'Адрес сайта не указан (site).');

@@ -72,6 +72,13 @@
     panel.hidden = false;
     panel.classList.toggle('panel--warning', !!item.warning);
     $('.panel__icon', panel).replaceChildren(input.nextElementSibling.cloneNode(true));
+    var link = $('.panel__link', panel);
+    link.hidden = !item.destination;
+    if (item.destination) {
+      var tyres = item.destination === 'tyres';
+      link.href = (tyres ? '' : 'prices.html') + '#' + item.destination;
+      link.textContent = tyres ? 'О шиномонтаже' : 'Смотреть цены';
+    } else link.removeAttribute('href');
     $('.panel__title', panel).textContent = item.title;
     $('.panel__text', panel).textContent = item.text;
     $('#recommendation-status').textContent = item.title + '. ' + item.text;

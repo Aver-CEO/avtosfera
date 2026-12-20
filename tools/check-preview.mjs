@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avtosfera-preview-'));
-const pages = ['index.html', 'privacy.html', 'consent.html', '404.html'];
+const pages = ['index.html', 'privacy.html', 'consent.html', 'prices.html', '404.html'];
 const source = fs.readFileSync(path.join(root, 'data.js'), 'utf8');
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 const run = changes => {
@@ -17,7 +17,7 @@ const run = changes => {
 };
 
 try {
-  for (const f of [...pages, 'tools/sync.mjs', 'js/render.js', 'robots.txt']) {
+  for (const f of [...pages, 'tools/sync.mjs', 'tools/catalog.mjs', 'price-data.mjs', 'js/render.js', 'robots.txt']) {
     const target = path.join(dir, f);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(path.join(root, f), target);

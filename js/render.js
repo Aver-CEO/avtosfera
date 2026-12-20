@@ -98,6 +98,9 @@
     place: function (d) { return esc(d.address.place); },
     address: function (d) { return typo(fullAddress(d)); },
 
+    email: function (d) {
+      return d.email ? '<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>' : '';
+    },
     extras: function (d) {
       return [d.landmark, d.hours].filter(Boolean).map(function (t) {
         return '<p class="place__extra">' + esc(t) + '</p>';
@@ -120,8 +123,10 @@
         return '<div class="group"><h3 class="group__title">' + typo(g.title) + '</h3>' +
           '<p class="group__note">' + typo(g.note) + '</p><ul class="group__list">' +
           list.map(function (s) {
-            return '<li class="service"><img loading="lazy" decoding="async" class="service__icon" src="img/icons/' + esc(s.icon) + '.svg" alt="" width="104" height="58">' +
-              '<div><h4 class="service__title">' + typo(s.title) + '</h4><p class="service__text">' + typo(s.text) + '</p></div></li>';
+            var start = s.priceId && d.startPrices && d.startPrices[s.priceId];
+            var amount = start ? (s.icon === 'maslo' ? 'Замена масла в двигателе · ' : '') + start : 'Уточняйте стоимость';
+            return '<li class="service"' + (s.icon === 'shiny' ? ' id="tyres"' : '') + '><img loading="lazy" decoding="async" class="service__icon" src="img/icons/' + esc(s.icon) + '.svg" alt="" width="104" height="58">' +
+              '<div><h4 class="service__title">' + typo(s.title) + '</h4><p class="service__text">' + typo(s.text) + '</p><p class="service__price">' + esc(amount) + '</p></div></li>';
           }).join('') + '</ul></div>';
       }).join('');
     },

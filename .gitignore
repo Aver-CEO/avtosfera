@@ -75,3 +75,6 @@ coverage/
 playwright-report/
 test-results/
 lighthouse*.html
+
+# Внутренняя сверка исходных цен
+/docs/price-audit.md
